@@ -1,0 +1,4814 @@
+{
+  "started_at_utc": "2026-11-26T19:59:07.106585+00:00",
+  "base_url": "http://127.0.0.1:18082",
+  "deployment": "native-nginx",
+  "pytest_exit_status": 0,
+  "results": {
+    "outputs/BaseData/tests/test_auth.py::test_health_and_swagger": [
+      {
+        "phase": "setup",
+        "outcome": "passed"
+      },
+      {
+        "phase": "call",
+        "outcome": "passed"
+      },
+      {
+        "phase": "teardown",
+        "outcome": "passed"
+      }
+    ],
+    "outputs/BaseData/tests/test_auth.py::test_authentication": [
+      {
+        "phase": "setup",
+        "outcome": "passed"
+      },
+      {
+        "phase": "call",
+        "outcome": "passed"
+      },
+      {
+        "phase": "teardown",
+        "outcome": "passed"
+      }
+    ],
+    "outputs/BaseData/tests/test_auth.py::test_client_cannot_override_account": [
+      {
+        "phase": "setup",
+        "outcome": "passed"
+      },
+      {
+        "phase": "call",
+        "outcome": "passed"
+      },
+      {
+        "phase": "teardown",
+        "outcome": "passed"
+      }
+    ],
+    "outputs/BaseData/tests/test_plan_limits.py::test_plan_limits": [
+      {
+        "phase": "setup",
+        "outcome": "passed"
+      },
+      {
+        "phase": "call",
+        "outcome": "passed"
+      },
+      {
+        "phase": "teardown",
+        "outcome": "passed"
+      }
+    ],
+    "outputs/BaseData/tests/test_plan_limits.py::test_shared_quota_and_concurrency": [
+      {
+        "phase": "setup",
+        "outcome": "passed"
+      },
+      {
+        "phase": "call",
+        "outcome": "passed"
+      },
+      {
+        "phase": "teardown",
+        "outcome": "passed"
+      }
+    ],
+    "outputs/BaseData/tests/test_rbac.py::test_department_isolation": [
+      {
+        "phase": "setup",
+        "outcome": "passed"
+      },
+      {
+        "phase": "call",
+        "outcome": "passed"
+      },
+      {
+        "phase": "teardown",
+        "outcome": "passed"
+      }
+    ],
+    "outputs/BaseData/tests/test_rbac.py::test_department_reassignment": [
+      {
+        "phase": "setup",
+        "outcome": "passed"
+      },
+      {
+        "phase": "call",
+        "outcome": "passed"
+      },
+      {
+        "phase": "teardown",
+        "outcome": "passed"
+      }
+    ],
+    "outputs/BaseData/tests/test_tenant_isolation.py::test_normal_use": [
+      {
+        "phase": "setup",
+        "outcome": "passed"
+      },
+      {
+        "phase": "call",
+        "outcome": "passed"
+      },
+      {
+        "phase": "teardown",
+        "outcome": "passed"
+      }
+    ],
+    "outputs/BaseData/tests/test_tenant_isolation.py::test_tenant_isolation": [
+      {
+        "phase": "setup",
+        "outcome": "passed"
+      },
+      {
+        "phase": "call",
+        "outcome": "passed"
+      },
+      {
+        "phase": "teardown",
+        "outcome": "passed"
+      }
+    ]
+  },
+  "events": [
+    {
+      "scenario": "test_health_and_swagger",
+      "method": "GET",
+      "url": "http://127.0.0.1:18082/api/health",
+      "request_headers": {},
+      "request_body": null,
+      "expected_status": 200,
+      "expected_result": "Application is ready",
+      "response_status": 200,
+      "response_body": {
+        "status": "ok"
+      },
+      "actual_result": "HTTP 200",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_health_and_swagger",
+      "method": "GET",
+      "url": "http://127.0.0.1:18082/",
+      "request_headers": {},
+      "request_body": null,
+      "expected_status": 200,
+      "expected_result": "Nginx serves the BaseData frontend",
+      "response_status": 200,
+      "response_body": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <meta name=\"color-scheme\" content=\"light\">\n  <meta name=\"description\" content=\"BaseData internal knowledge base\">\n  <title>BaseData</title>\n  <link rel=\"stylesheet\" href=\"/styles.css\">\n  <script src=\"/app.js\" defer></script>\n</head>\n<body>\n  <main class=\"login-shell\" id=\"login-view\">\n    <section class=\"login-brand\" aria-labelledby=\"login-title\">\n      <span class=\"wordmark\"><span class=\"brand-icon\" aria-hidden=\"true\"></span>BaseData</span>\n      <div>\n        <h1 id=\"login-title\">Your organisation’s knowledge base</h1>\n        <p>Find technical documentation and share what your team learns.</p>\n      </div>\n    </section>\n    <section class=\"login-panel\" aria-labelledby=\"login-heading\">\n      <form id=\"login-form\" class=\"form\">\n        <h2 id=\"login-heading\">Sign in</h2>\n        <label>Username<input name=\"username\" required autocomplete=\"username\" maxlength=\"80\"></label>\n        <label>Password<input name=\"password\" type=\"password\" required autocomplete=\"current-password\" maxlength=\"256\"></label>\n        <p id=\"login-error\" class=\"error\" role=\"alert\" hidden></p>\n        <button type=\"submit\" class=\"primary\">Sign in</button>\n      </form>\n    </section>\n  </main>\n\n  <div id=\"dashboard-view\" class=\"workspace\" hidden>\n    <aside class=\"sidebar\">\n      <span class=\"wordmark\"><span class=\"brand-icon\" aria-hidden=\"true\"></span>BaseData</span>\n      <div class=\"sidebar-org\">\n        <span class=\"caption\">Organisation</span>\n        <strong id=\"organisation\"></strong>\n      </div>\n      <div class=\"sidebar-account\">\n        <span class=\"caption\">Signed in as</span>\n        <strong id=\"username\"></strong>\n        <span id=\"access\"></span>\n        <button id=\"logout\" class=\"sidebar-button\" type=\"button\">Sign out</button>\n      </div>\n    </aside>\n\n    <main class=\"dashboard\">\n      <header class=\"dashboard-header\">\n        <div>\n          <h1>Knowledge base</h1>\n          <p>Internal documentation and team articles</p>\n        </div>\n        <button id=\"new-article\" class=\"primary\" type=\"button\"><span aria-hidden=\"true\">+</span> Create article</button>\n      </header>\n\n      <section class=\"usage-card\" aria-label=\"Subscription and usage\">\n        <div>\n          <p class=\"caption\">Subscription</p>\n          <strong id=\"plan\">Loading…</strong>\n        </div>\n        <div class=\"usage-count\">\n          <p class=\"caption\">Organisation usage</p>\n          <strong id=\"usage\">Loading…</strong>\n          <progress id=\"usage-meter\" aria-label=\"Article allowance used\" hidden></progress>\n        </div>\n      </section>\n\n      <section class=\"article-panel\" aria-labelledby=\"article-heading\">\n        <header class=\"article-toolbar\">\n          <h2 id=\"article-heading\">Articles</h2>\n          <form id=\"search-form\" role=\"search\">\n            <label class=\"sr-only\" for=\"search\">Search articles</label>\n            <input id=\"search\" type=\"search\" placeholder=\"Search title or body\" maxlength=\"200\">\n          </form>\n        </header>\n        <p id=\"dashboard-error\" class=\"error inset\" role=\"alert\" hidden></p>\n        <p id=\"article-state\" class=\"empty-state\" role=\"status\">Loading articles…</p>\n        <ul id=\"articles\" class=\"article-list\"></ul>\n      </section>\n    </main>\n  </div>\n\n  <dialog id=\"create-dialog\" aria-labelledby=\"create-heading\">\n    <form id=\"create-form\" class=\"form dialog-content\">\n      <h2 id=\"create-heading\">Create article</h2>\n      <label>Title<input name=\"title\" required maxlength=\"160\"></label>\n      <label>Body<textarea name=\"body\" required maxlength=\"20000\" rows=\"8\"></textarea></label>\n      <label id=\"create-department\" hidden>Department\n        <select name=\"department\">\n          <option>DevOps</option>\n          <option>Security</option>\n        </select>\n      </label>\n      <p id=\"create-error\" class=\"error\" role=\"alert\" hidden></p>\n      <div class=\"dialog-actions\">\n        <button type=\"button\" data-close>Cancel</button>\n        <button type=\"submit\" class=\"primary\">Create article</button>\n      </div>\n    </form>\n  </dialog>\n\n  <dialog id=\"detail-dialog\" aria-labelledby=\"detail-heading\">\n    <section class=\"dialog-content\">\n      <h2 id=\"detail-heading\"></h2>\n      <p id=\"detail-meta\" class=\"detail-meta\"></p>\n      <div id=\"detail-body\" class=\"detail-body\"></div>\n      <form id=\"move-form\" class=\"move-form\" hidden>\n        <label>Department\n          <select name=\"department\">\n            <option>DevOps</option>\n            <option>Security</option>\n          </select>\n        </label>\n        <button type=\"submit\">Save department</button>\n      </form>\n      <p id=\"detail-error\" class=\"error\" role=\"alert\" hidden></p>\n      <div class=\"dialog-actions\">\n        <button type=\"button\" data-close>Close</button>\n        <button type=\"button\" id=\"delete-article\" class=\"danger\">Delete article</button>\n      </div>\n    </section>\n  </dialog>\n</body>\n</html>\n",
+      "actual_result": "HTTP 200",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_health_and_swagger",
+      "method": "GET",
+      "url": "http://127.0.0.1:18082/docs",
+      "request_headers": {},
+      "request_body": null,
+      "expected_status": 200,
+      "expected_result": "Local Swagger UI shell is served through Nginx",
+      "response_status": 200,
+      "response_body": "\n    <!DOCTYPE html>\n    <html>\n    <head>\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <link type=\"text/css\" rel=\"stylesheet\" href=\"/swagger-assets/swagger-ui.css\">\n    <link rel=\"shortcut icon\" href=\"/swagger-assets/favicon-32x32.png\">\n    <title>BaseData API</title>\n    </head>\n    <body>\n    <div id=\"swagger-ui\">\n    </div>\n    <script src=\"/swagger-assets/swagger-ui-bundle.js\"></script>\n    <!-- `SwaggerUIBundle` is now available on the page -->\n    <script>\n    const ui = SwaggerUIBundle({\n        url: '/openapi.json',\n    \"dom_id\": \"#swagger-ui\",\n\"layout\": \"BaseLayout\",\n\"deepLinking\": true,\n\"showExtensions\": true,\n\"showCommonExtensions\": true,\n\"validatorUrl\": null,\n\n    presets: [\n        SwaggerUIBundle.presets.apis,\n        SwaggerUIBundle.SwaggerUIStandalonePreset\n        ],\n    })\n    </script>\n    </body>\n    </html>\n    ",
+      "actual_result": "HTTP 200",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_health_and_swagger",
+      "method": "GET",
+      "url": "http://127.0.0.1:18082/openapi.json",
+      "request_headers": {},
+      "request_body": null,
+      "expected_status": 200,
+      "expected_result": "HTTP 200",
+      "response_status": 200,
+      "response_body": {
+        "openapi": "3.1.0",
+        "info": {
+          "title": "BaseData API",
+          "version": "1.0.0"
+        },
+        "paths": {
+          "/api/auth/login": {
+            "post": {
+              "tags": [
+                "Authentication"
+              ],
+              "summary": "Login",
+              "operationId": "login_api_auth_login_post",
+              "requestBody": {
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/Login"
+                    }
+                  }
+                },
+                "required": true
+              },
+              "responses": {
+                "200": {
+                  "description": "Successful Response",
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/Token"
+                      }
+                    }
+                  }
+                },
+                "401": {
+                  "description": "Unauthorized",
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/Error"
+                      }
+                    }
+                  }
+                },
+                "422": {
+                  "description": "Unprocessable Entity",
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/Error"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "/api/auth/me": {
+            "get": {
+              "tags": [
+                "Authentication"
+              ],
+              "summary": "Me",
+              "operationId": "me_api_auth_me_get",
+              "responses": {
+                "200": {
+                  "description": "Successful Response",
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/Profile"
+                      }
+                    }
+                  }
+                },
+                "401": {
+                  "description": "Unauthorized",
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/Error"
+                      }
+                    }
+                  }
+                }
+              },
+              "security": [
+                {
+                  "HTTPBearer": []
+                }
+              ]
+            }
+          },
+          "/api/usage": {
+            "get": {
+              "tags": [
+                "Knowledge base"
+              ],
+              "summary": "Usage",
+              "operationId": "usage_api_usage_get",
+              "responses": {
+                "200": {
+                  "description": "Successful Response",
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/PlanUsage"
+                      }
+                    }
+                  }
+                },
+                "401": {
+                  "description": "Unauthorized",
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/Error"
+                      }
+                    }
+                  }
+                }
+              },
+              "security": [
+                {
+                  "HTTPBearer": []
+                }
+              ]
+            }
+          },
+          "/api/articles": {
+            "get": {
+              "tags": [
+                "Knowledge base"
+              ],
+              "summary": "List Articles",
+              "operationId": "list_articles_api_articles_get",
+              "security": [
+                {
+                  "HTTPBearer": []
+                }
+              ],
+              "parameters": [
+                {
+                  "name": "search",
+                  "in": "query",
+                  "required": false,
+                  "schema": {
+                    "type": "string",
+                    "maxLength": 200,
+                    "default": "",
+                    "title": "Search"
+                  }
+                }
+              ],
+              "responses": {
+                "200": {
+                  "description": "Successful Response",
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "type": "array",
+                        "items": {
+                          "$ref": "#/components/schemas/ArticleSummary"
+                        },
+                        "title": "Response List Articles Api Articles Get"
+                      }
+                    }
+                  }
+                },
+                "401": {
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/Error"
+                      }
+                    }
+                  },
+                  "description": "Unauthorized"
+                },
+                "422": {
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/Error"
+                      }
+                    }
+                  },
+                  "description": "Unprocessable Entity"
+                }
+              }
+            },
+            "post": {
+              "tags": [
+                "Knowledge base"
+              ],
+              "summary": "Create Article",
+              "operationId": "create_article_api_articles_post",
+              "security": [
+                {
+                  "HTTPBearer": []
+                }
+              ],
+              "requestBody": {
+                "required": true,
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/CreateArticle"
+                    }
+                  }
+                }
+              },
+              "responses": {
+                "201": {
+                  "description": "Successful Response",
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/Article"
+                      }
+                    }
+                  }
+                },
+                "401": {
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/Error"
+                      }
+                    }
+                  },
+                  "description": "Unauthorized"
+                },
+                "403": {
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/Error"
+                      }
+                    }
+                  },
+                  "description": "Forbidden"
+                },
+                "409": {
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/PlanLimitError"
+                      }
+                    }
+                  },
+                  "description": "Conflict"
+                },
+                "422": {
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/Error"
+                      }
+                    }
+                  },
+                  "description": "Unprocessable Entity"
+                }
+              }
+            }
+          },
+          "/api/articles/{article_id}": {
+            "get": {
+              "tags": [
+                "Knowledge base"
+              ],
+              "summary": "Read Article",
+              "operationId": "read_article_api_articles__article_id__get",
+              "security": [
+                {
+                  "HTTPBearer": []
+                }
+              ],
+              "parameters": [
+                {
+                  "name": "article_id",
+                  "in": "path",
+                  "required": true,
+                  "schema": {
+                    "type": "string",
+                    "format": "uuid",
+                    "title": "Article Id"
+                  }
+                }
+              ],
+              "responses": {
+                "200": {
+                  "description": "Successful Response",
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/Article"
+                      }
+                    }
+                  }
+                },
+                "401": {
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/Error"
+                      }
+                    }
+                  },
+                  "description": "Unauthorized"
+                },
+                "403": {
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/Error"
+                      }
+                    }
+                  },
+                  "description": "Forbidden"
+                },
+                "404": {
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/Error"
+                      }
+                    }
+                  },
+                  "description": "Not Found"
+                },
+                "422": {
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/Error"
+                      }
+                    }
+                  },
+                  "description": "Unprocessable Entity"
+                }
+              }
+            },
+            "delete": {
+              "tags": [
+                "Knowledge base"
+              ],
+              "summary": "Delete Article",
+              "operationId": "delete_article_api_articles__article_id__delete",
+              "security": [
+                {
+                  "HTTPBearer": []
+                }
+              ],
+              "parameters": [
+                {
+                  "name": "article_id",
+                  "in": "path",
+                  "required": true,
+                  "schema": {
+                    "type": "string",
+                    "format": "uuid",
+                    "title": "Article Id"
+                  }
+                }
+              ],
+              "responses": {
+                "204": {
+                  "description": "Successful Response"
+                },
+                "401": {
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/Error"
+                      }
+                    }
+                  },
+                  "description": "Unauthorized"
+                },
+                "403": {
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/Error"
+                      }
+                    }
+                  },
+                  "description": "Forbidden"
+                },
+                "404": {
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/Error"
+                      }
+                    }
+                  },
+                  "description": "Not Found"
+                },
+                "422": {
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/Error"
+                      }
+                    }
+                  },
+                  "description": "Unprocessable Entity"
+                }
+              }
+            }
+          },
+          "/api/articles/{article_id}/department": {
+            "patch": {
+              "tags": [
+                "Knowledge base"
+              ],
+              "summary": "Change Department",
+              "operationId": "change_department_api_articles__article_id__department_patch",
+              "security": [
+                {
+                  "HTTPBearer": []
+                }
+              ],
+              "parameters": [
+                {
+                  "name": "article_id",
+                  "in": "path",
+                  "required": true,
+                  "schema": {
+                    "type": "string",
+                    "format": "uuid",
+                    "title": "Article Id"
+                  }
+                }
+              ],
+              "requestBody": {
+                "required": true,
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/ChangeDepartment"
+                    }
+                  }
+                }
+              },
+              "responses": {
+                "200": {
+                  "description": "Successful Response",
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/Article"
+                      }
+                    }
+                  }
+                },
+                "401": {
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/Error"
+                      }
+                    }
+                  },
+                  "description": "Unauthorized"
+                },
+                "403": {
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/Error"
+                      }
+                    }
+                  },
+                  "description": "Forbidden"
+                },
+                "404": {
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/Error"
+                      }
+                    }
+                  },
+                  "description": "Not Found"
+                },
+                "422": {
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/Error"
+                      }
+                    }
+                  },
+                  "description": "Unprocessable Entity"
+                }
+              }
+            }
+          },
+          "/api/health": {
+            "get": {
+              "tags": [
+                "Health"
+              ],
+              "summary": "Health",
+              "operationId": "health_api_health_get",
+              "responses": {
+                "200": {
+                  "description": "Successful Response",
+                  "content": {
+                    "application/json": {
+                      "schema": {}
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "components": {
+          "schemas": {
+            "Article": {
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "title": "Id"
+                },
+                "title": {
+                  "type": "string",
+                  "title": "Title"
+                },
+                "department": {
+                  "type": "string",
+                  "enum": [
+                    "DevOps",
+                    "Security"
+                  ],
+                  "title": "Department"
+                },
+                "author": {
+                  "type": "string",
+                  "title": "Author"
+                },
+                "created_at": {
+                  "type": "string",
+                  "format": "date-time",
+                  "title": "Created At"
+                },
+                "tenant_id": {
+                  "type": "string",
+                  "title": "Tenant Id"
+                },
+                "body": {
+                  "type": "string",
+                  "title": "Body"
+                },
+                "author_id": {
+                  "type": "integer",
+                  "title": "Author Id"
+                }
+              },
+              "type": "object",
+              "required": [
+                "id",
+                "title",
+                "department",
+                "author",
+                "created_at",
+                "tenant_id",
+                "body",
+                "author_id"
+              ],
+              "title": "Article"
+            },
+            "ArticleSummary": {
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "title": "Id"
+                },
+                "title": {
+                  "type": "string",
+                  "title": "Title"
+                },
+                "department": {
+                  "type": "string",
+                  "enum": [
+                    "DevOps",
+                    "Security"
+                  ],
+                  "title": "Department"
+                },
+                "author": {
+                  "type": "string",
+                  "title": "Author"
+                },
+                "created_at": {
+                  "type": "string",
+                  "format": "date-time",
+                  "title": "Created At"
+                }
+              },
+              "type": "object",
+              "required": [
+                "id",
+                "title",
+                "department",
+                "author",
+                "created_at"
+              ],
+              "title": "ArticleSummary"
+            },
+            "ChangeDepartment": {
+              "properties": {
+                "department": {
+                  "type": "string",
+                  "enum": [
+                    "DevOps",
+                    "Security"
+                  ],
+                  "title": "Department"
+                }
+              },
+              "additionalProperties": false,
+              "type": "object",
+              "required": [
+                "department"
+              ],
+              "title": "ChangeDepartment"
+            },
+            "CreateArticle": {
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "maxLength": 160,
+                  "minLength": 1,
+                  "title": "Title"
+                },
+                "body": {
+                  "type": "string",
+                  "maxLength": 20000,
+                  "minLength": 1,
+                  "title": "Body"
+                },
+                "department": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "enum": [
+                        "DevOps",
+                        "Security"
+                      ]
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Department"
+                }
+              },
+              "additionalProperties": false,
+              "type": "object",
+              "required": [
+                "title",
+                "body"
+              ],
+              "title": "CreateArticle"
+            },
+            "Error": {
+              "properties": {
+                "error": {
+                  "type": "string",
+                  "title": "Error"
+                },
+                "message": {
+                  "type": "string",
+                  "title": "Message"
+                }
+              },
+              "type": "object",
+              "required": [
+                "error",
+                "message"
+              ],
+              "title": "Error"
+            },
+            "Login": {
+              "properties": {
+                "username": {
+                  "type": "string",
+                  "maxLength": 80,
+                  "minLength": 1,
+                  "title": "Username"
+                },
+                "password": "<redacted>"
+              },
+              "additionalProperties": false,
+              "type": "object",
+              "required": [
+                "username",
+                "password"
+              ],
+              "title": "Login"
+            },
+            "PlanLimitError": {
+              "properties": {
+                "error": {
+                  "type": "string",
+                  "title": "Error"
+                },
+                "message": {
+                  "type": "string",
+                  "title": "Message"
+                },
+                "limit": {
+                  "type": "integer",
+                  "title": "Limit"
+                },
+                "current": {
+                  "type": "integer",
+                  "title": "Current"
+                }
+              },
+              "type": "object",
+              "required": [
+                "error",
+                "message",
+                "limit",
+                "current"
+              ],
+              "title": "PlanLimitError"
+            },
+            "PlanUsage": {
+              "properties": {
+                "tenant_id": {
+                  "type": "string",
+                  "title": "Tenant Id"
+                },
+                "organisation": {
+                  "type": "string",
+                  "title": "Organisation"
+                },
+                "plan": {
+                  "type": "string",
+                  "title": "Plan"
+                },
+                "article_limit": {
+                  "anyOf": [
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Article Limit"
+                },
+                "current": {
+                  "type": "integer",
+                  "title": "Current"
+                }
+              },
+              "type": "object",
+              "required": [
+                "tenant_id",
+                "organisation",
+                "plan",
+                "article_limit",
+                "current"
+              ],
+              "title": "PlanUsage"
+            },
+            "Profile": {
+              "properties": {
+                "id": {
+                  "type": "integer",
+                  "title": "Id"
+                },
+                "username": {
+                  "type": "string",
+                  "title": "Username"
+                },
+                "role": {
+                  "type": "string",
+                  "title": "Role"
+                },
+                "department": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "enum": [
+                        "DevOps",
+                        "Security"
+                      ]
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Department"
+                },
+                "tenant_id": {
+                  "type": "string",
+                  "title": "Tenant Id"
+                },
+                "organisation": {
+                  "type": "string",
+                  "title": "Organisation"
+                },
+                "plan": {
+                  "type": "string",
+                  "title": "Plan"
+                },
+                "article_limit": {
+                  "anyOf": [
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Article Limit"
+                }
+              },
+              "type": "object",
+              "required": [
+                "id",
+                "username",
+                "role",
+                "department",
+                "tenant_id",
+                "organisation",
+                "plan",
+                "article_limit"
+              ],
+              "title": "Profile"
+            },
+            "Token": {
+              "properties": {
+                "access_token": "<redacted>",
+                "token_type": {
+                  "type": "string",
+                  "const": "bearer",
+                  "title": "Token Type",
+                  "default": "bearer"
+                }
+              },
+              "type": "object",
+              "required": [
+                "access_token"
+              ],
+              "title": "Token"
+            }
+          },
+          "securitySchemes": {
+            "HTTPBearer": {
+              "type": "http",
+              "scheme": "bearer"
+            }
+          }
+        }
+      },
+      "actual_result": "HTTP 200",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_health_and_swagger",
+      "method": "HEAD",
+      "url": "http://127.0.0.1:18082/swagger-assets/swagger-ui-bundle.js",
+      "request_headers": {},
+      "request_body": null,
+      "expected_status": 200,
+      "expected_result": "HTTP 200",
+      "response_status": 200,
+      "response_body": null,
+      "actual_result": "HTTP 200",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_health_and_swagger",
+      "method": "HEAD",
+      "url": "http://127.0.0.1:18082/swagger-assets/swagger-ui.css",
+      "request_headers": {},
+      "request_body": null,
+      "expected_status": 200,
+      "expected_result": "HTTP 200",
+      "response_status": 200,
+      "response_body": null,
+      "actual_result": "HTTP 200",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_health_and_swagger",
+      "method": "GET",
+      "url": "http://127.0.0.1:18082/master.db",
+      "request_headers": {},
+      "request_body": null,
+      "expected_status": 404,
+      "expected_result": "HTTP 404",
+      "response_status": 404,
+      "response_body": "<html>\r\n<head><title>404 Not Found</title></head>\r\n<body>\r\n<center><h1>404 Not Found</h1></center>\r\n<hr><center>nginx/1.28.2</center>\r\n</body>\r\n</html>\r\n",
+      "actual_result": "HTTP 404",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_authentication",
+      "method": "GET",
+      "url": "http://127.0.0.1:18082/api/articles",
+      "request_headers": {},
+      "request_body": null,
+      "expected_status": 401,
+      "expected_result": "HTTP 401",
+      "response_status": 401,
+      "response_body": {
+        "error": "UNAUTHENTICATED",
+        "message": "A valid bearer token is required."
+      },
+      "actual_result": "HTTP 401",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_authentication",
+      "method": "GET",
+      "url": "http://127.0.0.1:18082/api/usage",
+      "request_headers": {},
+      "request_body": null,
+      "expected_status": 401,
+      "expected_result": "HTTP 401",
+      "response_status": 401,
+      "response_body": {
+        "error": "UNAUTHENTICATED",
+        "message": "A valid bearer token is required."
+      },
+      "actual_result": "HTTP 401",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_authentication",
+      "method": "GET",
+      "url": "http://127.0.0.1:18082/api/articles",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": null,
+      "expected_status": 401,
+      "expected_result": "HTTP 401",
+      "response_status": 401,
+      "response_body": {
+        "error": "UNAUTHENTICATED",
+        "message": "The bearer token is invalid or expired."
+      },
+      "actual_result": "HTTP 401",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_authentication",
+      "method": "GET",
+      "url": "http://127.0.0.1:18082/api/usage",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": null,
+      "expected_status": 401,
+      "expected_result": "HTTP 401",
+      "response_status": 401,
+      "response_body": {
+        "error": "UNAUTHENTICATED",
+        "message": "The bearer token is invalid or expired."
+      },
+      "actual_result": "HTTP 401",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_authentication",
+      "method": "POST",
+      "url": "http://127.0.0.1:18082/api/auth/login",
+      "request_headers": {},
+      "request_body": {
+        "username": "cybersec_devops",
+        "password": "<redacted>"
+      },
+      "expected_status": 401,
+      "expected_result": "HTTP 401",
+      "response_status": 401,
+      "response_body": {
+        "error": "UNAUTHENTICATED",
+        "message": "Invalid username or password."
+      },
+      "actual_result": "HTTP 401",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_authentication",
+      "method": "POST",
+      "url": "http://127.0.0.1:18082/api/auth/login",
+      "request_headers": {},
+      "request_body": {
+        "username": "cybersec_devops",
+        "password": "<redacted>"
+      },
+      "expected_status": 200,
+      "expected_result": "Return a bearer JWT for the synthetic account",
+      "response_status": 200,
+      "response_body": {
+        "access_token": "<redacted>",
+        "token_type": "bearer"
+      },
+      "actual_result": "HTTP 200",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_authentication",
+      "method": "GET",
+      "url": "http://127.0.0.1:18082/api/auth/me",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": null,
+      "expected_status": 401,
+      "expected_result": "Reject a JWT whose signature does not match",
+      "response_status": 401,
+      "response_body": {
+        "error": "UNAUTHENTICATED",
+        "message": "The bearer token is invalid or expired."
+      },
+      "actual_result": "HTTP 401",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_authentication",
+      "method": "GET",
+      "url": "http://127.0.0.1:18082/api/auth/me",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": null,
+      "expected_status": 200,
+      "expected_result": "HTTP 200",
+      "response_status": 200,
+      "response_body": {
+        "id": 1,
+        "username": "cybersec_devops",
+        "role": "Employee",
+        "department": "DevOps",
+        "tenant_id": "cybersec",
+        "organisation": "CyberSec Solutions",
+        "plan": "Free",
+        "article_limit": 5
+      },
+      "actual_result": "HTTP 200",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_authentication",
+      "check": "Profile comes from the master account",
+      "expected_result": [
+        "cybersec",
+        "DevOps",
+        "Employee"
+      ],
+      "actual_result": [
+        "cybersec",
+        "DevOps",
+        "Employee"
+      ],
+      "matches": true
+    },
+    {
+      "scenario": "test_client_cannot_override_account",
+      "method": "POST",
+      "url": "http://127.0.0.1:18082/api/auth/login",
+      "request_headers": {},
+      "request_body": {
+        "username": "cybersec_devops",
+        "password": "<redacted>"
+      },
+      "expected_status": 200,
+      "expected_result": "Return a bearer JWT for the synthetic account",
+      "response_status": 200,
+      "response_body": {
+        "access_token": "<redacted>",
+        "token_type": "bearer"
+      },
+      "actual_result": "HTTP 200",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_client_cannot_override_account",
+      "method": "POST",
+      "url": "http://127.0.0.1:18082/api/auth/login",
+      "request_headers": {},
+      "request_body": {
+        "username": "cloudtech_devops",
+        "password": "<redacted>"
+      },
+      "expected_status": 200,
+      "expected_result": "Return a bearer JWT for the synthetic account",
+      "response_status": 200,
+      "response_body": {
+        "access_token": "<redacted>",
+        "token_type": "bearer"
+      },
+      "actual_result": "HTTP 200",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_client_cannot_override_account",
+      "method": "GET",
+      "url": "http://127.0.0.1:18082/api/usage",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": null,
+      "expected_status": 200,
+      "expected_result": "Free reports 0 articles with limit 5",
+      "response_status": 200,
+      "response_body": {
+        "tenant_id": "cybersec",
+        "organisation": "CyberSec Solutions",
+        "plan": "Free",
+        "article_limit": 5,
+        "current": 0
+      },
+      "actual_result": "HTTP 200",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_client_cannot_override_account",
+      "method": "GET",
+      "url": "http://127.0.0.1:18082/api/usage",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": null,
+      "expected_status": 200,
+      "expected_result": "Pro reports 0 articles with limit None",
+      "response_status": 200,
+      "response_body": {
+        "tenant_id": "cloudtech",
+        "organisation": "CloudTech Solutions",
+        "plan": "Pro",
+        "article_limit": null,
+        "current": 0
+      },
+      "actual_result": "HTTP 200",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_client_cannot_override_account",
+      "method": "POST",
+      "url": "http://127.0.0.1:18082/api/articles",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": {
+        "title": "Override request",
+        "body": "Synthetic",
+        "tenant_id": "cloudtech"
+      },
+      "expected_status": 422,
+      "expected_result": "HTTP 422",
+      "response_status": 422,
+      "response_body": {
+        "error": "INVALID_REQUEST",
+        "message": "Check the following fields: body.tenant_id."
+      },
+      "actual_result": "HTTP 422",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_client_cannot_override_account",
+      "method": "POST",
+      "url": "http://127.0.0.1:18082/api/articles",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": {
+        "title": "Override request",
+        "body": "Synthetic",
+        "author_id": 99999
+      },
+      "expected_status": 422,
+      "expected_result": "HTTP 422",
+      "response_status": 422,
+      "response_body": {
+        "error": "INVALID_REQUEST",
+        "message": "Check the following fields: body.author_id."
+      },
+      "actual_result": "HTTP 422",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_client_cannot_override_account",
+      "method": "POST",
+      "url": "http://127.0.0.1:18082/api/articles",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": {
+        "title": "Override request",
+        "body": "Synthetic",
+        "role": "Admin"
+      },
+      "expected_status": 422,
+      "expected_result": "HTTP 422",
+      "response_status": 422,
+      "response_body": {
+        "error": "INVALID_REQUEST",
+        "message": "Check the following fields: body.role."
+      },
+      "actual_result": "HTTP 422",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_client_cannot_override_account",
+      "method": "POST",
+      "url": "http://127.0.0.1:18082/api/articles",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": {
+        "title": "Override request",
+        "body": "Synthetic",
+        "plan": "Pro"
+      },
+      "expected_status": 422,
+      "expected_result": "HTTP 422",
+      "response_status": 422,
+      "response_body": {
+        "error": "INVALID_REQUEST",
+        "message": "Check the following fields: body.plan."
+      },
+      "actual_result": "HTTP 422",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_client_cannot_override_account",
+      "method": "POST",
+      "url": "http://127.0.0.1:18082/api/articles",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": {
+        "title": "Override request",
+        "body": "Synthetic",
+        "db_filename": "cloudtech.db"
+      },
+      "expected_status": 422,
+      "expected_result": "HTTP 422",
+      "response_status": 422,
+      "response_body": {
+        "error": "INVALID_REQUEST",
+        "message": "Check the following fields: body.db_filename."
+      },
+      "actual_result": "HTTP 422",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_client_cannot_override_account",
+      "method": "POST",
+      "url": "http://127.0.0.1:18082/api/articles",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": {
+        "title": "Trusted author fields",
+        "body": "Synthetic lab article body."
+      },
+      "expected_status": 201,
+      "expected_result": "HTTP 201",
+      "response_status": 201,
+      "response_body": {
+        "id": "0c642ff4-61af-4e62-9b95-6e13e67370dc",
+        "title": "Trusted author fields",
+        "department": "DevOps",
+        "author": "cybersec_devops",
+        "created_at": "2026-11-26T19:59:09.057600Z",
+        "tenant_id": "cybersec",
+        "body": "Synthetic lab article body.",
+        "author_id": 1
+      },
+      "actual_result": "HTTP 201",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_client_cannot_override_account",
+      "method": "GET",
+      "url": "http://127.0.0.1:18082/api/auth/me",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": null,
+      "expected_status": 200,
+      "expected_result": "HTTP 200",
+      "response_status": 200,
+      "response_body": {
+        "id": 1,
+        "username": "cybersec_devops",
+        "role": "Employee",
+        "department": "DevOps",
+        "tenant_id": "cybersec",
+        "organisation": "CyberSec Solutions",
+        "plan": "Free",
+        "article_limit": 5
+      },
+      "actual_result": "HTTP 200",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_client_cannot_override_account",
+      "check": "Server sets trusted article fields",
+      "expected_result": [
+        "cybersec",
+        1,
+        "cybersec_devops"
+      ],
+      "actual_result": [
+        "cybersec",
+        1,
+        "cybersec_devops"
+      ],
+      "matches": true
+    },
+    {
+      "scenario": "test_client_cannot_override_account",
+      "method": "GET",
+      "url": "http://127.0.0.1:18082/api/usage?tenant_id=cloudtech",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": null,
+      "expected_status": 200,
+      "expected_result": "HTTP 200",
+      "response_status": 200,
+      "response_body": {
+        "tenant_id": "cybersec",
+        "organisation": "CyberSec Solutions",
+        "plan": "Free",
+        "article_limit": 5,
+        "current": 1
+      },
+      "actual_result": "HTTP 200",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_client_cannot_override_account",
+      "method": "POST",
+      "url": "http://127.0.0.1:18082/api/auth/login",
+      "request_headers": {},
+      "request_body": {
+        "username": "cybersec_admin",
+        "password": "<redacted>"
+      },
+      "expected_status": 200,
+      "expected_result": "Return a bearer JWT for the synthetic account",
+      "response_status": 200,
+      "response_body": {
+        "access_token": "<redacted>",
+        "token_type": "bearer"
+      },
+      "actual_result": "HTTP 200",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_client_cannot_override_account",
+      "method": "DELETE",
+      "url": "http://127.0.0.1:18082/api/articles/0c642ff4-61af-4e62-9b95-6e13e67370dc",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": null,
+      "expected_status": [
+        204,
+        404
+      ],
+      "expected_result": "Remove only the article created by this test, or confirm it is already absent",
+      "response_status": 204,
+      "response_body": null,
+      "actual_result": "HTTP 204",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_client_cannot_override_account",
+      "method": "GET",
+      "url": "http://127.0.0.1:18082/api/usage",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": null,
+      "expected_status": 200,
+      "expected_result": "Free reports 0 articles with limit 5",
+      "response_status": 200,
+      "response_body": {
+        "tenant_id": "cybersec",
+        "organisation": "CyberSec Solutions",
+        "plan": "Free",
+        "article_limit": 5,
+        "current": 0
+      },
+      "actual_result": "HTTP 200",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_client_cannot_override_account",
+      "method": "GET",
+      "url": "http://127.0.0.1:18082/api/usage",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": null,
+      "expected_status": 200,
+      "expected_result": "Pro reports 0 articles with limit None",
+      "response_status": 200,
+      "response_body": {
+        "tenant_id": "cloudtech",
+        "organisation": "CloudTech Solutions",
+        "plan": "Pro",
+        "article_limit": null,
+        "current": 0
+      },
+      "actual_result": "HTTP 200",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_plan_limits",
+      "method": "POST",
+      "url": "http://127.0.0.1:18082/api/auth/login",
+      "request_headers": {},
+      "request_body": {
+        "username": "cybersec_devops",
+        "password": "<redacted>"
+      },
+      "expected_status": 200,
+      "expected_result": "Return a bearer JWT for the synthetic account",
+      "response_status": 200,
+      "response_body": {
+        "access_token": "<redacted>",
+        "token_type": "bearer"
+      },
+      "actual_result": "HTTP 200",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_plan_limits",
+      "method": "POST",
+      "url": "http://127.0.0.1:18082/api/auth/login",
+      "request_headers": {},
+      "request_body": {
+        "username": "cloudtech_devops",
+        "password": "<redacted>"
+      },
+      "expected_status": 200,
+      "expected_result": "Return a bearer JWT for the synthetic account",
+      "response_status": 200,
+      "response_body": {
+        "access_token": "<redacted>",
+        "token_type": "bearer"
+      },
+      "actual_result": "HTTP 200",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_plan_limits",
+      "method": "GET",
+      "url": "http://127.0.0.1:18082/api/usage",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": null,
+      "expected_status": 200,
+      "expected_result": "Free reports 0 articles with limit 5",
+      "response_status": 200,
+      "response_body": {
+        "tenant_id": "cybersec",
+        "organisation": "CyberSec Solutions",
+        "plan": "Free",
+        "article_limit": 5,
+        "current": 0
+      },
+      "actual_result": "HTTP 200",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_plan_limits",
+      "method": "GET",
+      "url": "http://127.0.0.1:18082/api/usage",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": null,
+      "expected_status": 200,
+      "expected_result": "Pro reports 0 articles with limit None",
+      "response_status": 200,
+      "response_body": {
+        "tenant_id": "cloudtech",
+        "organisation": "CloudTech Solutions",
+        "plan": "Pro",
+        "article_limit": null,
+        "current": 0
+      },
+      "actual_result": "HTTP 200",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_plan_limits",
+      "method": "POST",
+      "url": "http://127.0.0.1:18082/api/articles",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": {
+        "title": "Free article 1",
+        "body": "Synthetic lab article body."
+      },
+      "expected_status": 201,
+      "expected_result": "HTTP 201",
+      "response_status": 201,
+      "response_body": {
+        "id": "6bdaf970-8487-482f-9d3f-eef886a257ea",
+        "title": "Free article 1",
+        "department": "DevOps",
+        "author": "cybersec_devops",
+        "created_at": "2026-11-26T19:59:10.255496Z",
+        "tenant_id": "cybersec",
+        "body": "Synthetic lab article body.",
+        "author_id": 1
+      },
+      "actual_result": "HTTP 201",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_plan_limits",
+      "method": "POST",
+      "url": "http://127.0.0.1:18082/api/articles",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": {
+        "title": "Free article 2",
+        "body": "Synthetic lab article body."
+      },
+      "expected_status": 201,
+      "expected_result": "HTTP 201",
+      "response_status": 201,
+      "response_body": {
+        "id": "774656e3-f26e-4bc2-8e90-3f4dfc18f5f3",
+        "title": "Free article 2",
+        "department": "DevOps",
+        "author": "cybersec_devops",
+        "created_at": "2026-11-26T19:59:10.267497Z",
+        "tenant_id": "cybersec",
+        "body": "Synthetic lab article body.",
+        "author_id": 1
+      },
+      "actual_result": "HTTP 201",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_plan_limits",
+      "method": "POST",
+      "url": "http://127.0.0.1:18082/api/articles",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": {
+        "title": "Free article 3",
+        "body": "Synthetic lab article body."
+      },
+      "expected_status": 201,
+      "expected_result": "HTTP 201",
+      "response_status": 201,
+      "response_body": {
+        "id": "56920a35-5970-476f-a47d-82f061bca29f",
+        "title": "Free article 3",
+        "department": "DevOps",
+        "author": "cybersec_devops",
+        "created_at": "2026-11-26T19:59:10.280086Z",
+        "tenant_id": "cybersec",
+        "body": "Synthetic lab article body.",
+        "author_id": 1
+      },
+      "actual_result": "HTTP 201",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_plan_limits",
+      "method": "POST",
+      "url": "http://127.0.0.1:18082/api/articles",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": {
+        "title": "Free article 4",
+        "body": "Synthetic lab article body."
+      },
+      "expected_status": 201,
+      "expected_result": "HTTP 201",
+      "response_status": 201,
+      "response_body": {
+        "id": "b6445833-7411-4c7d-a370-bf72dde49ee3",
+        "title": "Free article 4",
+        "department": "DevOps",
+        "author": "cybersec_devops",
+        "created_at": "2026-11-26T19:59:10.293204Z",
+        "tenant_id": "cybersec",
+        "body": "Synthetic lab article body.",
+        "author_id": 1
+      },
+      "actual_result": "HTTP 201",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_plan_limits",
+      "method": "POST",
+      "url": "http://127.0.0.1:18082/api/articles",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": {
+        "title": "Free article 5",
+        "body": "Synthetic lab article body."
+      },
+      "expected_status": 201,
+      "expected_result": "HTTP 201",
+      "response_status": 201,
+      "response_body": {
+        "id": "199e17bc-bf40-42a3-b8db-740326e44f33",
+        "title": "Free article 5",
+        "department": "DevOps",
+        "author": "cybersec_devops",
+        "created_at": "2026-11-26T19:59:10.307212Z",
+        "tenant_id": "cybersec",
+        "body": "Synthetic lab article body.",
+        "author_id": 1
+      },
+      "actual_result": "HTTP 201",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_plan_limits",
+      "method": "POST",
+      "url": "http://127.0.0.1:18082/api/articles",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": {
+        "title": "Free article six",
+        "body": "Synthetic article."
+      },
+      "expected_status": 409,
+      "expected_result": "HTTP 409",
+      "response_status": 409,
+      "response_body": {
+        "error": "PLAN_LIMIT_REACHED",
+        "message": "Your subscription plan allows a maximum of 5 stored articles.",
+        "limit": 5,
+        "current": 5
+      },
+      "actual_result": "HTTP 409",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_plan_limits",
+      "check": "Exact Free quota response",
+      "expected_result": {
+        "error": "PLAN_LIMIT_REACHED",
+        "message": "Your subscription plan allows a maximum of 5 stored articles.",
+        "limit": 5,
+        "current": 5
+      },
+      "actual_result": {
+        "error": "PLAN_LIMIT_REACHED",
+        "message": "Your subscription plan allows a maximum of 5 stored articles.",
+        "limit": 5,
+        "current": 5
+      },
+      "matches": true
+    },
+    {
+      "scenario": "test_plan_limits",
+      "method": "GET",
+      "url": "http://127.0.0.1:18082/api/usage",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": null,
+      "expected_status": 200,
+      "expected_result": "Free reports 5 articles with limit 5",
+      "response_status": 200,
+      "response_body": {
+        "tenant_id": "cybersec",
+        "organisation": "CyberSec Solutions",
+        "plan": "Free",
+        "article_limit": 5,
+        "current": 5
+      },
+      "actual_result": "HTTP 200",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_plan_limits",
+      "method": "POST",
+      "url": "http://127.0.0.1:18082/api/articles",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": {
+        "title": "Pro article 1",
+        "body": "Synthetic lab article body."
+      },
+      "expected_status": 201,
+      "expected_result": "HTTP 201",
+      "response_status": 201,
+      "response_body": {
+        "id": "fc7d482a-f049-44cf-b145-a14d63706eae",
+        "title": "Pro article 1",
+        "department": "DevOps",
+        "author": "cloudtech_devops",
+        "created_at": "2026-11-26T19:59:10.335505Z",
+        "tenant_id": "cloudtech",
+        "body": "Synthetic lab article body.",
+        "author_id": 4
+      },
+      "actual_result": "HTTP 201",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_plan_limits",
+      "method": "POST",
+      "url": "http://127.0.0.1:18082/api/articles",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": {
+        "title": "Pro article 2",
+        "body": "Synthetic lab article body."
+      },
+      "expected_status": 201,
+      "expected_result": "HTTP 201",
+      "response_status": 201,
+      "response_body": {
+        "id": "53ff17dd-3e0c-4a3b-ba08-e350f544197d",
+        "title": "Pro article 2",
+        "department": "DevOps",
+        "author": "cloudtech_devops",
+        "created_at": "2026-11-26T19:59:10.349509Z",
+        "tenant_id": "cloudtech",
+        "body": "Synthetic lab article body.",
+        "author_id": 4
+      },
+      "actual_result": "HTTP 201",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_plan_limits",
+      "method": "POST",
+      "url": "http://127.0.0.1:18082/api/articles",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": {
+        "title": "Pro article 3",
+        "body": "Synthetic lab article body."
+      },
+      "expected_status": 201,
+      "expected_result": "HTTP 201",
+      "response_status": 201,
+      "response_body": {
+        "id": "82c06de2-4a8c-4765-aab0-ec1453c9302b",
+        "title": "Pro article 3",
+        "department": "DevOps",
+        "author": "cloudtech_devops",
+        "created_at": "2026-11-26T19:59:10.362508Z",
+        "tenant_id": "cloudtech",
+        "body": "Synthetic lab article body.",
+        "author_id": 4
+      },
+      "actual_result": "HTTP 201",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_plan_limits",
+      "method": "POST",
+      "url": "http://127.0.0.1:18082/api/articles",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": {
+        "title": "Pro article 4",
+        "body": "Synthetic lab article body."
+      },
+      "expected_status": 201,
+      "expected_result": "HTTP 201",
+      "response_status": 201,
+      "response_body": {
+        "id": "0793d5e9-9a94-43b4-809b-36a652f3448e",
+        "title": "Pro article 4",
+        "department": "DevOps",
+        "author": "cloudtech_devops",
+        "created_at": "2026-11-26T19:59:10.377507Z",
+        "tenant_id": "cloudtech",
+        "body": "Synthetic lab article body.",
+        "author_id": 4
+      },
+      "actual_result": "HTTP 201",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_plan_limits",
+      "method": "POST",
+      "url": "http://127.0.0.1:18082/api/articles",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": {
+        "title": "Pro article 5",
+        "body": "Synthetic lab article body."
+      },
+      "expected_status": 201,
+      "expected_result": "HTTP 201",
+      "response_status": 201,
+      "response_body": {
+        "id": "58339ad5-babb-42d3-a468-a53cfffa23f1",
+        "title": "Pro article 5",
+        "department": "DevOps",
+        "author": "cloudtech_devops",
+        "created_at": "2026-11-26T19:59:10.390507Z",
+        "tenant_id": "cloudtech",
+        "body": "Synthetic lab article body.",
+        "author_id": 4
+      },
+      "actual_result": "HTTP 201",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_plan_limits",
+      "method": "POST",
+      "url": "http://127.0.0.1:18082/api/articles",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": {
+        "title": "Pro article 6",
+        "body": "Synthetic lab article body."
+      },
+      "expected_status": 201,
+      "expected_result": "HTTP 201",
+      "response_status": 201,
+      "response_body": {
+        "id": "dc922ec4-272d-40bb-ad68-6f09ee8e3c39",
+        "title": "Pro article 6",
+        "department": "DevOps",
+        "author": "cloudtech_devops",
+        "created_at": "2026-11-26T19:59:10.404595Z",
+        "tenant_id": "cloudtech",
+        "body": "Synthetic lab article body.",
+        "author_id": 4
+      },
+      "actual_result": "HTTP 201",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_plan_limits",
+      "method": "GET",
+      "url": "http://127.0.0.1:18082/api/usage",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": null,
+      "expected_status": 200,
+      "expected_result": "Pro reports 6 articles with limit None",
+      "response_status": 200,
+      "response_body": {
+        "tenant_id": "cloudtech",
+        "organisation": "CloudTech Solutions",
+        "plan": "Pro",
+        "article_limit": null,
+        "current": 6
+      },
+      "actual_result": "HTTP 200",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_plan_limits",
+      "method": "DELETE",
+      "url": "http://127.0.0.1:18082/api/articles/6bdaf970-8487-482f-9d3f-eef886a257ea",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": null,
+      "expected_status": 204,
+      "expected_result": "HTTP 204",
+      "response_status": 204,
+      "response_body": null,
+      "actual_result": "HTTP 204",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_plan_limits",
+      "method": "GET",
+      "url": "http://127.0.0.1:18082/api/usage",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": null,
+      "expected_status": 200,
+      "expected_result": "Free reports 4 articles with limit 5",
+      "response_status": 200,
+      "response_body": {
+        "tenant_id": "cybersec",
+        "organisation": "CyberSec Solutions",
+        "plan": "Free",
+        "article_limit": 5,
+        "current": 4
+      },
+      "actual_result": "HTTP 200",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_plan_limits",
+      "method": "POST",
+      "url": "http://127.0.0.1:18082/api/articles",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": {
+        "title": "Free replacement article",
+        "body": "Synthetic lab article body."
+      },
+      "expected_status": 201,
+      "expected_result": "HTTP 201",
+      "response_status": 201,
+      "response_body": {
+        "id": "fd4447ff-6c79-45e8-90a5-e8b2f07eb29e",
+        "title": "Free replacement article",
+        "department": "DevOps",
+        "author": "cybersec_devops",
+        "created_at": "2026-11-26T19:59:10.438674Z",
+        "tenant_id": "cybersec",
+        "body": "Synthetic lab article body.",
+        "author_id": 1
+      },
+      "actual_result": "HTTP 201",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_plan_limits",
+      "method": "GET",
+      "url": "http://127.0.0.1:18082/api/usage",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": null,
+      "expected_status": 200,
+      "expected_result": "Free reports 5 articles with limit 5",
+      "response_status": 200,
+      "response_body": {
+        "tenant_id": "cybersec",
+        "organisation": "CyberSec Solutions",
+        "plan": "Free",
+        "article_limit": 5,
+        "current": 5
+      },
+      "actual_result": "HTTP 200",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_plan_limits",
+      "method": "POST",
+      "url": "http://127.0.0.1:18082/api/auth/login",
+      "request_headers": {},
+      "request_body": {
+        "username": "cybersec_admin",
+        "password": "<redacted>"
+      },
+      "expected_status": 200,
+      "expected_result": "Return a bearer JWT for the synthetic account",
+      "response_status": 200,
+      "response_body": {
+        "access_token": "<redacted>",
+        "token_type": "bearer"
+      },
+      "actual_result": "HTTP 200",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_plan_limits",
+      "method": "DELETE",
+      "url": "http://127.0.0.1:18082/api/articles/6bdaf970-8487-482f-9d3f-eef886a257ea",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": null,
+      "expected_status": [
+        204,
+        404
+      ],
+      "expected_result": "Remove only the article created by this test, or confirm it is already absent",
+      "response_status": 404,
+      "response_body": {
+        "error": "NOT_FOUND",
+        "message": "Article not found."
+      },
+      "actual_result": "HTTP 404",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_plan_limits",
+      "method": "DELETE",
+      "url": "http://127.0.0.1:18082/api/articles/774656e3-f26e-4bc2-8e90-3f4dfc18f5f3",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": null,
+      "expected_status": [
+        204,
+        404
+      ],
+      "expected_result": "Remove only the article created by this test, or confirm it is already absent",
+      "response_status": 204,
+      "response_body": null,
+      "actual_result": "HTTP 204",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_plan_limits",
+      "method": "DELETE",
+      "url": "http://127.0.0.1:18082/api/articles/56920a35-5970-476f-a47d-82f061bca29f",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": null,
+      "expected_status": [
+        204,
+        404
+      ],
+      "expected_result": "Remove only the article created by this test, or confirm it is already absent",
+      "response_status": 204,
+      "response_body": null,
+      "actual_result": "HTTP 204",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_plan_limits",
+      "method": "DELETE",
+      "url": "http://127.0.0.1:18082/api/articles/b6445833-7411-4c7d-a370-bf72dde49ee3",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": null,
+      "expected_status": [
+        204,
+        404
+      ],
+      "expected_result": "Remove only the article created by this test, or confirm it is already absent",
+      "response_status": 204,
+      "response_body": null,
+      "actual_result": "HTTP 204",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_plan_limits",
+      "method": "DELETE",
+      "url": "http://127.0.0.1:18082/api/articles/199e17bc-bf40-42a3-b8db-740326e44f33",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": null,
+      "expected_status": [
+        204,
+        404
+      ],
+      "expected_result": "Remove only the article created by this test, or confirm it is already absent",
+      "response_status": 204,
+      "response_body": null,
+      "actual_result": "HTTP 204",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_plan_limits",
+      "method": "POST",
+      "url": "http://127.0.0.1:18082/api/auth/login",
+      "request_headers": {},
+      "request_body": {
+        "username": "cloudtech_admin",
+        "password": "<redacted>"
+      },
+      "expected_status": 200,
+      "expected_result": "Return a bearer JWT for the synthetic account",
+      "response_status": 200,
+      "response_body": {
+        "access_token": "<redacted>",
+        "token_type": "bearer"
+      },
+      "actual_result": "HTTP 200",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_plan_limits",
+      "method": "DELETE",
+      "url": "http://127.0.0.1:18082/api/articles/fc7d482a-f049-44cf-b145-a14d63706eae",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": null,
+      "expected_status": [
+        204,
+        404
+      ],
+      "expected_result": "Remove only the article created by this test, or confirm it is already absent",
+      "response_status": 204,
+      "response_body": null,
+      "actual_result": "HTTP 204",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_plan_limits",
+      "method": "DELETE",
+      "url": "http://127.0.0.1:18082/api/articles/53ff17dd-3e0c-4a3b-ba08-e350f544197d",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": null,
+      "expected_status": [
+        204,
+        404
+      ],
+      "expected_result": "Remove only the article created by this test, or confirm it is already absent",
+      "response_status": 204,
+      "response_body": null,
+      "actual_result": "HTTP 204",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_plan_limits",
+      "method": "DELETE",
+      "url": "http://127.0.0.1:18082/api/articles/82c06de2-4a8c-4765-aab0-ec1453c9302b",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": null,
+      "expected_status": [
+        204,
+        404
+      ],
+      "expected_result": "Remove only the article created by this test, or confirm it is already absent",
+      "response_status": 204,
+      "response_body": null,
+      "actual_result": "HTTP 204",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_plan_limits",
+      "method": "DELETE",
+      "url": "http://127.0.0.1:18082/api/articles/0793d5e9-9a94-43b4-809b-36a652f3448e",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": null,
+      "expected_status": [
+        204,
+        404
+      ],
+      "expected_result": "Remove only the article created by this test, or confirm it is already absent",
+      "response_status": 204,
+      "response_body": null,
+      "actual_result": "HTTP 204",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_plan_limits",
+      "method": "DELETE",
+      "url": "http://127.0.0.1:18082/api/articles/58339ad5-babb-42d3-a468-a53cfffa23f1",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": null,
+      "expected_status": [
+        204,
+        404
+      ],
+      "expected_result": "Remove only the article created by this test, or confirm it is already absent",
+      "response_status": 204,
+      "response_body": null,
+      "actual_result": "HTTP 204",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_plan_limits",
+      "method": "DELETE",
+      "url": "http://127.0.0.1:18082/api/articles/dc922ec4-272d-40bb-ad68-6f09ee8e3c39",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": null,
+      "expected_status": [
+        204,
+        404
+      ],
+      "expected_result": "Remove only the article created by this test, or confirm it is already absent",
+      "response_status": 204,
+      "response_body": null,
+      "actual_result": "HTTP 204",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_plan_limits",
+      "method": "DELETE",
+      "url": "http://127.0.0.1:18082/api/articles/fd4447ff-6c79-45e8-90a5-e8b2f07eb29e",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": null,
+      "expected_status": [
+        204,
+        404
+      ],
+      "expected_result": "Remove only the article created by this test, or confirm it is already absent",
+      "response_status": 204,
+      "response_body": null,
+      "actual_result": "HTTP 204",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_plan_limits",
+      "method": "GET",
+      "url": "http://127.0.0.1:18082/api/usage",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": null,
+      "expected_status": 200,
+      "expected_result": "Free reports 0 articles with limit 5",
+      "response_status": 200,
+      "response_body": {
+        "tenant_id": "cybersec",
+        "organisation": "CyberSec Solutions",
+        "plan": "Free",
+        "article_limit": 5,
+        "current": 0
+      },
+      "actual_result": "HTTP 200",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_plan_limits",
+      "method": "GET",
+      "url": "http://127.0.0.1:18082/api/usage",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": null,
+      "expected_status": 200,
+      "expected_result": "Pro reports 0 articles with limit None",
+      "response_status": 200,
+      "response_body": {
+        "tenant_id": "cloudtech",
+        "organisation": "CloudTech Solutions",
+        "plan": "Pro",
+        "article_limit": null,
+        "current": 0
+      },
+      "actual_result": "HTTP 200",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_shared_quota_and_concurrency",
+      "method": "POST",
+      "url": "http://127.0.0.1:18082/api/auth/login",
+      "request_headers": {},
+      "request_body": {
+        "username": "cybersec_devops",
+        "password": "<redacted>"
+      },
+      "expected_status": 200,
+      "expected_result": "Return a bearer JWT for the synthetic account",
+      "response_status": 200,
+      "response_body": {
+        "access_token": "<redacted>",
+        "token_type": "bearer"
+      },
+      "actual_result": "HTTP 200",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_shared_quota_and_concurrency",
+      "method": "POST",
+      "url": "http://127.0.0.1:18082/api/auth/login",
+      "request_headers": {},
+      "request_body": {
+        "username": "cloudtech_devops",
+        "password": "<redacted>"
+      },
+      "expected_status": 200,
+      "expected_result": "Return a bearer JWT for the synthetic account",
+      "response_status": 200,
+      "response_body": {
+        "access_token": "<redacted>",
+        "token_type": "bearer"
+      },
+      "actual_result": "HTTP 200",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_shared_quota_and_concurrency",
+      "method": "GET",
+      "url": "http://127.0.0.1:18082/api/usage",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": null,
+      "expected_status": 200,
+      "expected_result": "Free reports 0 articles with limit 5",
+      "response_status": 200,
+      "response_body": {
+        "tenant_id": "cybersec",
+        "organisation": "CyberSec Solutions",
+        "plan": "Free",
+        "article_limit": 5,
+        "current": 0
+      },
+      "actual_result": "HTTP 200",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_shared_quota_and_concurrency",
+      "method": "GET",
+      "url": "http://127.0.0.1:18082/api/usage",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": null,
+      "expected_status": 200,
+      "expected_result": "Pro reports 0 articles with limit None",
+      "response_status": 200,
+      "response_body": {
+        "tenant_id": "cloudtech",
+        "organisation": "CloudTech Solutions",
+        "plan": "Pro",
+        "article_limit": null,
+        "current": 0
+      },
+      "actual_result": "HTTP 200",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_shared_quota_and_concurrency",
+      "method": "POST",
+      "url": "http://127.0.0.1:18082/api/auth/login",
+      "request_headers": {},
+      "request_body": {
+        "username": "cybersec_security",
+        "password": "<redacted>"
+      },
+      "expected_status": 200,
+      "expected_result": "Return a bearer JWT for the synthetic account",
+      "response_status": 200,
+      "response_body": {
+        "access_token": "<redacted>",
+        "token_type": "bearer"
+      },
+      "actual_result": "HTTP 200",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_shared_quota_and_concurrency",
+      "method": "POST",
+      "url": "http://127.0.0.1:18082/api/articles",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": {
+        "title": "DevOps quota fixture 0",
+        "body": "Synthetic lab article body."
+      },
+      "expected_status": 201,
+      "expected_result": "HTTP 201",
+      "response_status": 201,
+      "response_body": {
+        "id": "91db8153-a20d-4002-9fb9-aeb2ffe7d3e0",
+        "title": "DevOps quota fixture 0",
+        "department": "DevOps",
+        "author": "cybersec_devops",
+        "created_at": "2026-11-26T19:59:12.190189Z",
+        "tenant_id": "cybersec",
+        "body": "Synthetic lab article body.",
+        "author_id": 1
+      },
+      "actual_result": "HTTP 201",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_shared_quota_and_concurrency",
+      "method": "POST",
+      "url": "http://127.0.0.1:18082/api/articles",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": {
+        "title": "DevOps quota fixture 1",
+        "body": "Synthetic lab article body."
+      },
+      "expected_status": 201,
+      "expected_result": "HTTP 201",
+      "response_status": 201,
+      "response_body": {
+        "id": "41d245c1-6aff-433f-996f-9ad1302ff7af",
+        "title": "DevOps quota fixture 1",
+        "department": "DevOps",
+        "author": "cybersec_devops",
+        "created_at": "2026-11-26T19:59:12.200215Z",
+        "tenant_id": "cybersec",
+        "body": "Synthetic lab article body.",
+        "author_id": 1
+      },
+      "actual_result": "HTTP 201",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_shared_quota_and_concurrency",
+      "method": "POST",
+      "url": "http://127.0.0.1:18082/api/articles",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": {
+        "title": "DevOps quota fixture 2",
+        "body": "Synthetic lab article body."
+      },
+      "expected_status": 201,
+      "expected_result": "HTTP 201",
+      "response_status": 201,
+      "response_body": {
+        "id": "6cd9b24f-3571-49f6-aab4-a7efebcf4965",
+        "title": "DevOps quota fixture 2",
+        "department": "DevOps",
+        "author": "cybersec_devops",
+        "created_at": "2026-11-26T19:59:12.210189Z",
+        "tenant_id": "cybersec",
+        "body": "Synthetic lab article body.",
+        "author_id": 1
+      },
+      "actual_result": "HTTP 201",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_shared_quota_and_concurrency",
+      "method": "POST",
+      "url": "http://127.0.0.1:18082/api/articles",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": {
+        "title": "Security quota fixture",
+        "body": "Synthetic lab article body."
+      },
+      "expected_status": 201,
+      "expected_result": "HTTP 201",
+      "response_status": 201,
+      "response_body": {
+        "id": "5e61a912-625b-4d31-a483-697a5a77a7e4",
+        "title": "Security quota fixture",
+        "department": "Security",
+        "author": "cybersec_security",
+        "created_at": "2026-11-26T19:59:12.238191Z",
+        "tenant_id": "cybersec",
+        "body": "Synthetic lab article body.",
+        "author_id": 2
+      },
+      "actual_result": "HTTP 201",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_shared_quota_and_concurrency",
+      "method": "GET",
+      "url": "http://127.0.0.1:18082/api/usage",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": null,
+      "expected_status": 200,
+      "expected_result": "Free reports 4 articles with limit 5",
+      "response_status": 200,
+      "response_body": {
+        "tenant_id": "cybersec",
+        "organisation": "CyberSec Solutions",
+        "plan": "Free",
+        "article_limit": 5,
+        "current": 4
+      },
+      "actual_result": "HTTP 200",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_shared_quota_and_concurrency",
+      "method": "GET",
+      "url": "http://127.0.0.1:18082/api/usage",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": null,
+      "expected_status": 200,
+      "expected_result": "Free reports 4 articles with limit 5",
+      "response_status": 200,
+      "response_body": {
+        "tenant_id": "cybersec",
+        "organisation": "CyberSec Solutions",
+        "plan": "Free",
+        "article_limit": 5,
+        "current": 4
+      },
+      "actual_result": "HTTP 200",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_shared_quota_and_concurrency",
+      "method": "POST",
+      "url": "http://127.0.0.1:18082/api/articles",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": {
+        "title": "Security race",
+        "body": "Concurrent lab request."
+      },
+      "expected_status": [
+        201,
+        409
+      ],
+      "expected_result": "Both requests start concurrently and exactly one succeeds",
+      "response_status": 201,
+      "response_body": {
+        "id": "b92a9e2e-1f0b-4aa5-aee0-9f1e14c531c0",
+        "title": "Security race",
+        "department": "Security",
+        "author": "cybersec_security",
+        "created_at": "2026-11-26T19:59:12.257703Z",
+        "tenant_id": "cybersec",
+        "body": "Concurrent lab request.",
+        "author_id": 2
+      },
+      "actual_result": "HTTP 201",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_shared_quota_and_concurrency",
+      "method": "POST",
+      "url": "http://127.0.0.1:18082/api/articles",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": {
+        "title": "DevOps race",
+        "body": "Concurrent lab request."
+      },
+      "expected_status": [
+        201,
+        409
+      ],
+      "expected_result": "Both requests start concurrently and exactly one succeeds",
+      "response_status": 409,
+      "response_body": {
+        "error": "PLAN_LIMIT_REACHED",
+        "message": "Your subscription plan allows a maximum of 5 stored articles.",
+        "limit": 5,
+        "current": 5
+      },
+      "actual_result": "HTTP 409",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_shared_quota_and_concurrency",
+      "check": "Exactly one of two simultaneous writes is accepted",
+      "expected_result": [
+        201,
+        409
+      ],
+      "actual_result": [
+        201,
+        409
+      ],
+      "matches": true
+    },
+    {
+      "scenario": "test_shared_quota_and_concurrency",
+      "check": "Concurrent rejection returns the shared quota",
+      "expected_result": {
+        "error": "PLAN_LIMIT_REACHED",
+        "message": "Your subscription plan allows a maximum of 5 stored articles.",
+        "limit": 5,
+        "current": 5
+      },
+      "actual_result": {
+        "error": "PLAN_LIMIT_REACHED",
+        "message": "Your subscription plan allows a maximum of 5 stored articles.",
+        "limit": 5,
+        "current": 5
+      },
+      "matches": true
+    },
+    {
+      "scenario": "test_shared_quota_and_concurrency",
+      "method": "GET",
+      "url": "http://127.0.0.1:18082/api/usage",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": null,
+      "expected_status": 200,
+      "expected_result": "Free reports 5 articles with limit 5",
+      "response_status": 200,
+      "response_body": {
+        "tenant_id": "cybersec",
+        "organisation": "CyberSec Solutions",
+        "plan": "Free",
+        "article_limit": 5,
+        "current": 5
+      },
+      "actual_result": "HTTP 200",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_shared_quota_and_concurrency",
+      "method": "GET",
+      "url": "http://127.0.0.1:18082/api/usage",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": null,
+      "expected_status": 200,
+      "expected_result": "Free reports 5 articles with limit 5",
+      "response_status": 200,
+      "response_body": {
+        "tenant_id": "cybersec",
+        "organisation": "CyberSec Solutions",
+        "plan": "Free",
+        "article_limit": 5,
+        "current": 5
+      },
+      "actual_result": "HTTP 200",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_shared_quota_and_concurrency",
+      "method": "POST",
+      "url": "http://127.0.0.1:18082/api/auth/login",
+      "request_headers": {},
+      "request_body": {
+        "username": "cybersec_admin",
+        "password": "<redacted>"
+      },
+      "expected_status": 200,
+      "expected_result": "Return a bearer JWT for the synthetic account",
+      "response_status": 200,
+      "response_body": {
+        "access_token": "<redacted>",
+        "token_type": "bearer"
+      },
+      "actual_result": "HTTP 200",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_shared_quota_and_concurrency",
+      "method": "DELETE",
+      "url": "http://127.0.0.1:18082/api/articles/91db8153-a20d-4002-9fb9-aeb2ffe7d3e0",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": null,
+      "expected_status": [
+        204,
+        404
+      ],
+      "expected_result": "Remove only the article created by this test, or confirm it is already absent",
+      "response_status": 204,
+      "response_body": null,
+      "actual_result": "HTTP 204",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_shared_quota_and_concurrency",
+      "method": "DELETE",
+      "url": "http://127.0.0.1:18082/api/articles/41d245c1-6aff-433f-996f-9ad1302ff7af",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": null,
+      "expected_status": [
+        204,
+        404
+      ],
+      "expected_result": "Remove only the article created by this test, or confirm it is already absent",
+      "response_status": 204,
+      "response_body": null,
+      "actual_result": "HTTP 204",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_shared_quota_and_concurrency",
+      "method": "DELETE",
+      "url": "http://127.0.0.1:18082/api/articles/6cd9b24f-3571-49f6-aab4-a7efebcf4965",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": null,
+      "expected_status": [
+        204,
+        404
+      ],
+      "expected_result": "Remove only the article created by this test, or confirm it is already absent",
+      "response_status": 204,
+      "response_body": null,
+      "actual_result": "HTTP 204",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_shared_quota_and_concurrency",
+      "method": "DELETE",
+      "url": "http://127.0.0.1:18082/api/articles/5e61a912-625b-4d31-a483-697a5a77a7e4",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": null,
+      "expected_status": [
+        204,
+        404
+      ],
+      "expected_result": "Remove only the article created by this test, or confirm it is already absent",
+      "response_status": 204,
+      "response_body": null,
+      "actual_result": "HTTP 204",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_shared_quota_and_concurrency",
+      "method": "DELETE",
+      "url": "http://127.0.0.1:18082/api/articles/b92a9e2e-1f0b-4aa5-aee0-9f1e14c531c0",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": null,
+      "expected_status": [
+        204,
+        404
+      ],
+      "expected_result": "Remove only the article created by this test, or confirm it is already absent",
+      "response_status": 204,
+      "response_body": null,
+      "actual_result": "HTTP 204",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_shared_quota_and_concurrency",
+      "method": "GET",
+      "url": "http://127.0.0.1:18082/api/usage",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": null,
+      "expected_status": 200,
+      "expected_result": "Free reports 0 articles with limit 5",
+      "response_status": 200,
+      "response_body": {
+        "tenant_id": "cybersec",
+        "organisation": "CyberSec Solutions",
+        "plan": "Free",
+        "article_limit": 5,
+        "current": 0
+      },
+      "actual_result": "HTTP 200",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_shared_quota_and_concurrency",
+      "method": "GET",
+      "url": "http://127.0.0.1:18082/api/usage",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": null,
+      "expected_status": 200,
+      "expected_result": "Pro reports 0 articles with limit None",
+      "response_status": 200,
+      "response_body": {
+        "tenant_id": "cloudtech",
+        "organisation": "CloudTech Solutions",
+        "plan": "Pro",
+        "article_limit": null,
+        "current": 0
+      },
+      "actual_result": "HTTP 200",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_department_isolation",
+      "method": "POST",
+      "url": "http://127.0.0.1:18082/api/auth/login",
+      "request_headers": {},
+      "request_body": {
+        "username": "cybersec_devops",
+        "password": "<redacted>"
+      },
+      "expected_status": 200,
+      "expected_result": "Return a bearer JWT for the synthetic account",
+      "response_status": 200,
+      "response_body": {
+        "access_token": "<redacted>",
+        "token_type": "bearer"
+      },
+      "actual_result": "HTTP 200",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_department_isolation",
+      "method": "POST",
+      "url": "http://127.0.0.1:18082/api/auth/login",
+      "request_headers": {},
+      "request_body": {
+        "username": "cloudtech_devops",
+        "password": "<redacted>"
+      },
+      "expected_status": 200,
+      "expected_result": "Return a bearer JWT for the synthetic account",
+      "response_status": 200,
+      "response_body": {
+        "access_token": "<redacted>",
+        "token_type": "bearer"
+      },
+      "actual_result": "HTTP 200",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_department_isolation",
+      "method": "GET",
+      "url": "http://127.0.0.1:18082/api/usage",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": null,
+      "expected_status": 200,
+      "expected_result": "Free reports 0 articles with limit 5",
+      "response_status": 200,
+      "response_body": {
+        "tenant_id": "cybersec",
+        "organisation": "CyberSec Solutions",
+        "plan": "Free",
+        "article_limit": 5,
+        "current": 0
+      },
+      "actual_result": "HTTP 200",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_department_isolation",
+      "method": "GET",
+      "url": "http://127.0.0.1:18082/api/usage",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": null,
+      "expected_status": 200,
+      "expected_result": "Pro reports 0 articles with limit None",
+      "response_status": 200,
+      "response_body": {
+        "tenant_id": "cloudtech",
+        "organisation": "CloudTech Solutions",
+        "plan": "Pro",
+        "article_limit": null,
+        "current": 0
+      },
+      "actual_result": "HTTP 200",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_department_isolation",
+      "method": "POST",
+      "url": "http://127.0.0.1:18082/api/auth/login",
+      "request_headers": {},
+      "request_body": {
+        "username": "cybersec_security",
+        "password": "<redacted>"
+      },
+      "expected_status": 200,
+      "expected_result": "Return a bearer JWT for the synthetic account",
+      "response_status": 200,
+      "response_body": {
+        "access_token": "<redacted>",
+        "token_type": "bearer"
+      },
+      "actual_result": "HTTP 200",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_department_isolation",
+      "method": "POST",
+      "url": "http://127.0.0.1:18082/api/articles",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": {
+        "title": "Security incident procedure",
+        "body": "Synthetic incident steps."
+      },
+      "expected_status": 201,
+      "expected_result": "HTTP 201",
+      "response_status": 201,
+      "response_body": {
+        "id": "d5a4f14e-6e55-4aef-8ddc-ab1d36fe1d6b",
+        "title": "Security incident procedure",
+        "department": "Security",
+        "author": "cybersec_security",
+        "created_at": "2026-11-26T19:59:13.575396Z",
+        "tenant_id": "cybersec",
+        "body": "Synthetic incident steps.",
+        "author_id": 2
+      },
+      "actual_result": "HTTP 201",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_department_isolation",
+      "method": "POST",
+      "url": "http://127.0.0.1:18082/api/articles",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": {
+        "title": "DevOps incident procedure",
+        "body": "Synthetic lab article body."
+      },
+      "expected_status": 201,
+      "expected_result": "HTTP 201",
+      "response_status": 201,
+      "response_body": {
+        "id": "ec1188fe-a2a8-4a7f-95bc-a1212c941200",
+        "title": "DevOps incident procedure",
+        "department": "DevOps",
+        "author": "cybersec_devops",
+        "created_at": "2026-11-26T19:59:13.586401Z",
+        "tenant_id": "cybersec",
+        "body": "Synthetic lab article body.",
+        "author_id": 1
+      },
+      "actual_result": "HTTP 201",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_department_isolation",
+      "method": "POST",
+      "url": "http://127.0.0.1:18082/api/articles",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": {
+        "title": "CloudTech incident procedure",
+        "body": "Synthetic lab article body."
+      },
+      "expected_status": 201,
+      "expected_result": "HTTP 201",
+      "response_status": 201,
+      "response_body": {
+        "id": "b91e4c9f-549a-4803-ba93-c3fe4c482995",
+        "title": "CloudTech incident procedure",
+        "department": "DevOps",
+        "author": "cloudtech_devops",
+        "created_at": "2026-11-26T19:59:13.598409Z",
+        "tenant_id": "cloudtech",
+        "body": "Synthetic lab article body.",
+        "author_id": 4
+      },
+      "actual_result": "HTTP 201",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_department_isolation",
+      "method": "GET",
+      "url": "http://127.0.0.1:18082/api/articles/d5a4f14e-6e55-4aef-8ddc-ab1d36fe1d6b",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": null,
+      "expected_status": 403,
+      "expected_result": "HTTP 403",
+      "response_status": 403,
+      "response_body": {
+        "error": "FORBIDDEN",
+        "message": "This department is outside your access permissions."
+      },
+      "actual_result": "HTTP 403",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_department_isolation",
+      "check": "Department denial exposes no article data",
+      "expected_result": {
+        "error": "FORBIDDEN",
+        "message": "This department is outside your access permissions."
+      },
+      "actual_result": {
+        "error": "FORBIDDEN",
+        "message": "This department is outside your access permissions."
+      },
+      "matches": true
+    },
+    {
+      "scenario": "test_department_isolation",
+      "method": "DELETE",
+      "url": "http://127.0.0.1:18082/api/articles/d5a4f14e-6e55-4aef-8ddc-ab1d36fe1d6b",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": null,
+      "expected_status": 403,
+      "expected_result": "HTTP 403",
+      "response_status": 403,
+      "response_body": {
+        "error": "FORBIDDEN",
+        "message": "This department is outside your access permissions."
+      },
+      "actual_result": "HTTP 403",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_department_isolation",
+      "check": "Department denial exposes no article data",
+      "expected_result": {
+        "error": "FORBIDDEN",
+        "message": "This department is outside your access permissions."
+      },
+      "actual_result": {
+        "error": "FORBIDDEN",
+        "message": "This department is outside your access permissions."
+      },
+      "matches": true
+    },
+    {
+      "scenario": "test_department_isolation",
+      "method": "GET",
+      "url": "http://127.0.0.1:18082/api/articles",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": null,
+      "expected_status": 200,
+      "expected_result": "Return exactly the accessible article IDs ['ec1188fe-a2a8-4a7f-95bc-a1212c941200']",
+      "response_status": 200,
+      "response_body": [
+        {
+          "id": "ec1188fe-a2a8-4a7f-95bc-a1212c941200",
+          "title": "DevOps incident procedure",
+          "department": "DevOps",
+          "author": "cybersec_devops",
+          "created_at": "2026-11-26T19:59:13.586401Z"
+        }
+      ],
+      "actual_result": "HTTP 200",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_department_isolation",
+      "method": "GET",
+      "url": "http://127.0.0.1:18082/api/articles?search=incident",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": null,
+      "expected_status": 200,
+      "expected_result": "Return exactly the accessible article IDs ['ec1188fe-a2a8-4a7f-95bc-a1212c941200']",
+      "response_status": 200,
+      "response_body": [
+        {
+          "id": "ec1188fe-a2a8-4a7f-95bc-a1212c941200",
+          "title": "DevOps incident procedure",
+          "department": "DevOps",
+          "author": "cybersec_devops",
+          "created_at": "2026-11-26T19:59:13.586401Z"
+        }
+      ],
+      "actual_result": "HTTP 200",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_department_isolation",
+      "method": "GET",
+      "url": "http://127.0.0.1:18082/api/articles?search=incident+steps",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": null,
+      "expected_status": 200,
+      "expected_result": "Return exactly the accessible article IDs []",
+      "response_status": 200,
+      "response_body": [],
+      "actual_result": "HTTP 200",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_department_isolation",
+      "method": "GET",
+      "url": "http://127.0.0.1:18082/api/articles",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": null,
+      "expected_status": 200,
+      "expected_result": "Return exactly the accessible article IDs ['d5a4f14e-6e55-4aef-8ddc-ab1d36fe1d6b']",
+      "response_status": 200,
+      "response_body": [
+        {
+          "id": "d5a4f14e-6e55-4aef-8ddc-ab1d36fe1d6b",
+          "title": "Security incident procedure",
+          "department": "Security",
+          "author": "cybersec_security",
+          "created_at": "2026-11-26T19:59:13.575396Z"
+        }
+      ],
+      "actual_result": "HTTP 200",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_department_isolation",
+      "method": "POST",
+      "url": "http://127.0.0.1:18082/api/articles",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": {
+        "title": "Wrong department",
+        "body": "Synthetic",
+        "department": "Security"
+      },
+      "expected_status": 403,
+      "expected_result": "HTTP 403",
+      "response_status": 403,
+      "response_body": {
+        "error": "FORBIDDEN",
+        "message": "This department is outside your access permissions."
+      },
+      "actual_result": "HTTP 403",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_department_isolation",
+      "method": "POST",
+      "url": "http://127.0.0.1:18082/api/auth/login",
+      "request_headers": {},
+      "request_body": {
+        "username": "cybersec_admin",
+        "password": "<redacted>"
+      },
+      "expected_status": 200,
+      "expected_result": "Return a bearer JWT for the synthetic account",
+      "response_status": 200,
+      "response_body": {
+        "access_token": "<redacted>",
+        "token_type": "bearer"
+      },
+      "actual_result": "HTTP 200",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_department_isolation",
+      "method": "GET",
+      "url": "http://127.0.0.1:18082/api/articles?search=incident",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": null,
+      "expected_status": 200,
+      "expected_result": "Return exactly the accessible article IDs ['d5a4f14e-6e55-4aef-8ddc-ab1d36fe1d6b', 'ec1188fe-a2a8-4a7f-95bc-a1212c941200']",
+      "response_status": 200,
+      "response_body": [
+        {
+          "id": "ec1188fe-a2a8-4a7f-95bc-a1212c941200",
+          "title": "DevOps incident procedure",
+          "department": "DevOps",
+          "author": "cybersec_devops",
+          "created_at": "2026-11-26T19:59:13.586401Z"
+        },
+        {
+          "id": "d5a4f14e-6e55-4aef-8ddc-ab1d36fe1d6b",
+          "title": "Security incident procedure",
+          "department": "Security",
+          "author": "cybersec_security",
+          "created_at": "2026-11-26T19:59:13.575396Z"
+        }
+      ],
+      "actual_result": "HTTP 200",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_department_isolation",
+      "method": "GET",
+      "url": "http://127.0.0.1:18082/api/articles/d5a4f14e-6e55-4aef-8ddc-ab1d36fe1d6b",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": null,
+      "expected_status": 200,
+      "expected_result": "HTTP 200",
+      "response_status": 200,
+      "response_body": {
+        "id": "d5a4f14e-6e55-4aef-8ddc-ab1d36fe1d6b",
+        "title": "Security incident procedure",
+        "department": "Security",
+        "author": "cybersec_security",
+        "created_at": "2026-11-26T19:59:13.575396Z",
+        "tenant_id": "cybersec",
+        "body": "Synthetic incident steps.",
+        "author_id": 2
+      },
+      "actual_result": "HTTP 200",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_department_isolation",
+      "method": "GET",
+      "url": "http://127.0.0.1:18082/api/articles/ec1188fe-a2a8-4a7f-95bc-a1212c941200",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": null,
+      "expected_status": 200,
+      "expected_result": "HTTP 200",
+      "response_status": 200,
+      "response_body": {
+        "id": "ec1188fe-a2a8-4a7f-95bc-a1212c941200",
+        "title": "DevOps incident procedure",
+        "department": "DevOps",
+        "author": "cybersec_devops",
+        "created_at": "2026-11-26T19:59:13.586401Z",
+        "tenant_id": "cybersec",
+        "body": "Synthetic lab article body.",
+        "author_id": 1
+      },
+      "actual_result": "HTTP 200",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_department_isolation",
+      "method": "GET",
+      "url": "http://127.0.0.1:18082/api/articles/b91e4c9f-549a-4803-ba93-c3fe4c482995",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": null,
+      "expected_status": 404,
+      "expected_result": "HTTP 404",
+      "response_status": 404,
+      "response_body": {
+        "error": "NOT_FOUND",
+        "message": "Article not found."
+      },
+      "actual_result": "HTTP 404",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_department_isolation",
+      "method": "DELETE",
+      "url": "http://127.0.0.1:18082/api/articles/b91e4c9f-549a-4803-ba93-c3fe4c482995",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": null,
+      "expected_status": 404,
+      "expected_result": "HTTP 404",
+      "response_status": 404,
+      "response_body": {
+        "error": "NOT_FOUND",
+        "message": "Article not found."
+      },
+      "actual_result": "HTTP 404",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_department_isolation",
+      "method": "PATCH",
+      "url": "http://127.0.0.1:18082/api/articles/b91e4c9f-549a-4803-ba93-c3fe4c482995/department",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": {
+        "department": "Security"
+      },
+      "expected_status": 404,
+      "expected_result": "HTTP 404",
+      "response_status": 404,
+      "response_body": {
+        "error": "NOT_FOUND",
+        "message": "Article not found."
+      },
+      "actual_result": "HTTP 404",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_department_isolation",
+      "method": "POST",
+      "url": "http://127.0.0.1:18082/api/auth/login",
+      "request_headers": {},
+      "request_body": {
+        "username": "cybersec_admin",
+        "password": "<redacted>"
+      },
+      "expected_status": 200,
+      "expected_result": "Return a bearer JWT for the synthetic account",
+      "response_status": 200,
+      "response_body": {
+        "access_token": "<redacted>",
+        "token_type": "bearer"
+      },
+      "actual_result": "HTTP 200",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_department_isolation",
+      "method": "DELETE",
+      "url": "http://127.0.0.1:18082/api/articles/d5a4f14e-6e55-4aef-8ddc-ab1d36fe1d6b",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": null,
+      "expected_status": [
+        204,
+        404
+      ],
+      "expected_result": "Remove only the article created by this test, or confirm it is already absent",
+      "response_status": 204,
+      "response_body": null,
+      "actual_result": "HTTP 204",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_department_isolation",
+      "method": "DELETE",
+      "url": "http://127.0.0.1:18082/api/articles/ec1188fe-a2a8-4a7f-95bc-a1212c941200",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": null,
+      "expected_status": [
+        204,
+        404
+      ],
+      "expected_result": "Remove only the article created by this test, or confirm it is already absent",
+      "response_status": 204,
+      "response_body": null,
+      "actual_result": "HTTP 204",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_department_isolation",
+      "method": "POST",
+      "url": "http://127.0.0.1:18082/api/auth/login",
+      "request_headers": {},
+      "request_body": {
+        "username": "cloudtech_admin",
+        "password": "<redacted>"
+      },
+      "expected_status": 200,
+      "expected_result": "Return a bearer JWT for the synthetic account",
+      "response_status": 200,
+      "response_body": {
+        "access_token": "<redacted>",
+        "token_type": "bearer"
+      },
+      "actual_result": "HTTP 200",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_department_isolation",
+      "method": "DELETE",
+      "url": "http://127.0.0.1:18082/api/articles/b91e4c9f-549a-4803-ba93-c3fe4c482995",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": null,
+      "expected_status": [
+        204,
+        404
+      ],
+      "expected_result": "Remove only the article created by this test, or confirm it is already absent",
+      "response_status": 204,
+      "response_body": null,
+      "actual_result": "HTTP 204",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_department_isolation",
+      "method": "GET",
+      "url": "http://127.0.0.1:18082/api/usage",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": null,
+      "expected_status": 200,
+      "expected_result": "Free reports 0 articles with limit 5",
+      "response_status": 200,
+      "response_body": {
+        "tenant_id": "cybersec",
+        "organisation": "CyberSec Solutions",
+        "plan": "Free",
+        "article_limit": 5,
+        "current": 0
+      },
+      "actual_result": "HTTP 200",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_department_isolation",
+      "method": "GET",
+      "url": "http://127.0.0.1:18082/api/usage",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": null,
+      "expected_status": 200,
+      "expected_result": "Pro reports 0 articles with limit None",
+      "response_status": 200,
+      "response_body": {
+        "tenant_id": "cloudtech",
+        "organisation": "CloudTech Solutions",
+        "plan": "Pro",
+        "article_limit": null,
+        "current": 0
+      },
+      "actual_result": "HTTP 200",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_department_reassignment",
+      "method": "POST",
+      "url": "http://127.0.0.1:18082/api/auth/login",
+      "request_headers": {},
+      "request_body": {
+        "username": "cybersec_devops",
+        "password": "<redacted>"
+      },
+      "expected_status": 200,
+      "expected_result": "Return a bearer JWT for the synthetic account",
+      "response_status": 200,
+      "response_body": {
+        "access_token": "<redacted>",
+        "token_type": "bearer"
+      },
+      "actual_result": "HTTP 200",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_department_reassignment",
+      "method": "POST",
+      "url": "http://127.0.0.1:18082/api/auth/login",
+      "request_headers": {},
+      "request_body": {
+        "username": "cloudtech_devops",
+        "password": "<redacted>"
+      },
+      "expected_status": 200,
+      "expected_result": "Return a bearer JWT for the synthetic account",
+      "response_status": 200,
+      "response_body": {
+        "access_token": "<redacted>",
+        "token_type": "bearer"
+      },
+      "actual_result": "HTTP 200",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_department_reassignment",
+      "method": "GET",
+      "url": "http://127.0.0.1:18082/api/usage",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": null,
+      "expected_status": 200,
+      "expected_result": "Free reports 0 articles with limit 5",
+      "response_status": 200,
+      "response_body": {
+        "tenant_id": "cybersec",
+        "organisation": "CyberSec Solutions",
+        "plan": "Free",
+        "article_limit": 5,
+        "current": 0
+      },
+      "actual_result": "HTTP 200",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_department_reassignment",
+      "method": "GET",
+      "url": "http://127.0.0.1:18082/api/usage",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": null,
+      "expected_status": 200,
+      "expected_result": "Pro reports 0 articles with limit None",
+      "response_status": 200,
+      "response_body": {
+        "tenant_id": "cloudtech",
+        "organisation": "CloudTech Solutions",
+        "plan": "Pro",
+        "article_limit": null,
+        "current": 0
+      },
+      "actual_result": "HTTP 200",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_department_reassignment",
+      "method": "POST",
+      "url": "http://127.0.0.1:18082/api/auth/login",
+      "request_headers": {},
+      "request_body": {
+        "username": "cybersec_security",
+        "password": "<redacted>"
+      },
+      "expected_status": 200,
+      "expected_result": "Return a bearer JWT for the synthetic account",
+      "response_status": 200,
+      "response_body": {
+        "access_token": "<redacted>",
+        "token_type": "bearer"
+      },
+      "actual_result": "HTTP 200",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_department_reassignment",
+      "method": "POST",
+      "url": "http://127.0.0.1:18082/api/auth/login",
+      "request_headers": {},
+      "request_body": {
+        "username": "cybersec_admin",
+        "password": "<redacted>"
+      },
+      "expected_status": 200,
+      "expected_result": "Return a bearer JWT for the synthetic account",
+      "response_status": 200,
+      "response_body": {
+        "access_token": "<redacted>",
+        "token_type": "bearer"
+      },
+      "actual_result": "HTTP 200",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_department_reassignment",
+      "method": "POST",
+      "url": "http://127.0.0.1:18082/api/articles",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": {
+        "title": "Deployment checklist",
+        "body": "Synthetic lab article body.",
+        "department": "DevOps"
+      },
+      "expected_status": 201,
+      "expected_result": "HTTP 201",
+      "response_status": 201,
+      "response_body": {
+        "id": "bf4d9777-8673-4245-ab39-c75c2f0d1218",
+        "title": "Deployment checklist",
+        "department": "DevOps",
+        "author": "cybersec_admin",
+        "created_at": "2026-11-26T19:59:15.892403Z",
+        "tenant_id": "cybersec",
+        "body": "Synthetic lab article body.",
+        "author_id": 3
+      },
+      "actual_result": "HTTP 201",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_department_reassignment",
+      "method": "PATCH",
+      "url": "http://127.0.0.1:18082/api/articles/bf4d9777-8673-4245-ab39-c75c2f0d1218/department",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": {
+        "department": "Security"
+      },
+      "expected_status": 403,
+      "expected_result": "HTTP 403",
+      "response_status": 403,
+      "response_body": {
+        "error": "FORBIDDEN",
+        "message": "Only organisation administrators can change departments."
+      },
+      "actual_result": "HTTP 403",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_department_reassignment",
+      "method": "PATCH",
+      "url": "http://127.0.0.1:18082/api/articles/bf4d9777-8673-4245-ab39-c75c2f0d1218/department",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": {
+        "department": "Security"
+      },
+      "expected_status": 200,
+      "expected_result": "HTTP 200",
+      "response_status": 200,
+      "response_body": {
+        "id": "bf4d9777-8673-4245-ab39-c75c2f0d1218",
+        "title": "Deployment checklist",
+        "department": "Security",
+        "author": "cybersec_admin",
+        "created_at": "2026-11-26T19:59:15.892403Z",
+        "tenant_id": "cybersec",
+        "body": "Synthetic lab article body.",
+        "author_id": 3
+      },
+      "actual_result": "HTTP 200",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_department_reassignment",
+      "check": "Only the department changes",
+      "expected_result": {
+        "id": "bf4d9777-8673-4245-ab39-c75c2f0d1218",
+        "title": "Deployment checklist",
+        "department": "Security",
+        "author": "cybersec_admin",
+        "created_at": "2026-11-26T19:59:15.892403Z",
+        "tenant_id": "cybersec",
+        "body": "Synthetic lab article body.",
+        "author_id": 3
+      },
+      "actual_result": {
+        "id": "bf4d9777-8673-4245-ab39-c75c2f0d1218",
+        "title": "Deployment checklist",
+        "department": "Security",
+        "author": "cybersec_admin",
+        "created_at": "2026-11-26T19:59:15.892403Z",
+        "tenant_id": "cybersec",
+        "body": "Synthetic lab article body.",
+        "author_id": 3
+      },
+      "matches": true
+    },
+    {
+      "scenario": "test_department_reassignment",
+      "method": "GET",
+      "url": "http://127.0.0.1:18082/api/articles/bf4d9777-8673-4245-ab39-c75c2f0d1218",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": null,
+      "expected_status": 403,
+      "expected_result": "HTTP 403",
+      "response_status": 403,
+      "response_body": {
+        "error": "FORBIDDEN",
+        "message": "This department is outside your access permissions."
+      },
+      "actual_result": "HTTP 403",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_department_reassignment",
+      "method": "GET",
+      "url": "http://127.0.0.1:18082/api/articles/bf4d9777-8673-4245-ab39-c75c2f0d1218",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": null,
+      "expected_status": 200,
+      "expected_result": "HTTP 200",
+      "response_status": 200,
+      "response_body": {
+        "id": "bf4d9777-8673-4245-ab39-c75c2f0d1218",
+        "title": "Deployment checklist",
+        "department": "Security",
+        "author": "cybersec_admin",
+        "created_at": "2026-11-26T19:59:15.892403Z",
+        "tenant_id": "cybersec",
+        "body": "Synthetic lab article body.",
+        "author_id": 3
+      },
+      "actual_result": "HTTP 200",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_department_reassignment",
+      "method": "POST",
+      "url": "http://127.0.0.1:18082/api/auth/login",
+      "request_headers": {},
+      "request_body": {
+        "username": "cybersec_admin",
+        "password": "<redacted>"
+      },
+      "expected_status": 200,
+      "expected_result": "Return a bearer JWT for the synthetic account",
+      "response_status": 200,
+      "response_body": {
+        "access_token": "<redacted>",
+        "token_type": "bearer"
+      },
+      "actual_result": "HTTP 200",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_department_reassignment",
+      "method": "DELETE",
+      "url": "http://127.0.0.1:18082/api/articles/bf4d9777-8673-4245-ab39-c75c2f0d1218",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": null,
+      "expected_status": [
+        204,
+        404
+      ],
+      "expected_result": "Remove only the article created by this test, or confirm it is already absent",
+      "response_status": 204,
+      "response_body": null,
+      "actual_result": "HTTP 204",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_department_reassignment",
+      "method": "GET",
+      "url": "http://127.0.0.1:18082/api/usage",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": null,
+      "expected_status": 200,
+      "expected_result": "Free reports 0 articles with limit 5",
+      "response_status": 200,
+      "response_body": {
+        "tenant_id": "cybersec",
+        "organisation": "CyberSec Solutions",
+        "plan": "Free",
+        "article_limit": 5,
+        "current": 0
+      },
+      "actual_result": "HTTP 200",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_department_reassignment",
+      "method": "GET",
+      "url": "http://127.0.0.1:18082/api/usage",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": null,
+      "expected_status": 200,
+      "expected_result": "Pro reports 0 articles with limit None",
+      "response_status": 200,
+      "response_body": {
+        "tenant_id": "cloudtech",
+        "organisation": "CloudTech Solutions",
+        "plan": "Pro",
+        "article_limit": null,
+        "current": 0
+      },
+      "actual_result": "HTTP 200",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_normal_use",
+      "method": "POST",
+      "url": "http://127.0.0.1:18082/api/auth/login",
+      "request_headers": {},
+      "request_body": {
+        "username": "cybersec_devops",
+        "password": "<redacted>"
+      },
+      "expected_status": 200,
+      "expected_result": "Return a bearer JWT for the synthetic account",
+      "response_status": 200,
+      "response_body": {
+        "access_token": "<redacted>",
+        "token_type": "bearer"
+      },
+      "actual_result": "HTTP 200",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_normal_use",
+      "method": "POST",
+      "url": "http://127.0.0.1:18082/api/auth/login",
+      "request_headers": {},
+      "request_body": {
+        "username": "cloudtech_devops",
+        "password": "<redacted>"
+      },
+      "expected_status": 200,
+      "expected_result": "Return a bearer JWT for the synthetic account",
+      "response_status": 200,
+      "response_body": {
+        "access_token": "<redacted>",
+        "token_type": "bearer"
+      },
+      "actual_result": "HTTP 200",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_normal_use",
+      "method": "GET",
+      "url": "http://127.0.0.1:18082/api/usage",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": null,
+      "expected_status": 200,
+      "expected_result": "Free reports 0 articles with limit 5",
+      "response_status": 200,
+      "response_body": {
+        "tenant_id": "cybersec",
+        "organisation": "CyberSec Solutions",
+        "plan": "Free",
+        "article_limit": 5,
+        "current": 0
+      },
+      "actual_result": "HTTP 200",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_normal_use",
+      "method": "GET",
+      "url": "http://127.0.0.1:18082/api/usage",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": null,
+      "expected_status": 200,
+      "expected_result": "Pro reports 0 articles with limit None",
+      "response_status": 200,
+      "response_body": {
+        "tenant_id": "cloudtech",
+        "organisation": "CloudTech Solutions",
+        "plan": "Pro",
+        "article_limit": null,
+        "current": 0
+      },
+      "actual_result": "HTTP 200",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_normal_use",
+      "method": "POST",
+      "url": "http://127.0.0.1:18082/api/articles",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": {
+        "title": "CyberSec lab runbook",
+        "body": "Rotate the sample firewall policy."
+      },
+      "expected_status": 201,
+      "expected_result": "HTTP 201",
+      "response_status": 201,
+      "response_body": {
+        "id": "c2ae6aec-0a08-4288-8880-7e9ff82c6ba9",
+        "title": "CyberSec lab runbook",
+        "department": "DevOps",
+        "author": "cybersec_devops",
+        "created_at": "2026-11-26T19:59:17.065028Z",
+        "tenant_id": "cybersec",
+        "body": "Rotate the sample firewall policy.",
+        "author_id": 1
+      },
+      "actual_result": "HTTP 201",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_normal_use",
+      "method": "POST",
+      "url": "http://127.0.0.1:18082/api/articles",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": {
+        "title": "CloudTech lab runbook",
+        "body": "Check the sample container registry."
+      },
+      "expected_status": 201,
+      "expected_result": "HTTP 201",
+      "response_status": 201,
+      "response_body": {
+        "id": "4abe1dc4-96fa-4038-96e0-8f3dce45d335",
+        "title": "CloudTech lab runbook",
+        "department": "DevOps",
+        "author": "cloudtech_devops",
+        "created_at": "2026-11-26T19:59:17.075690Z",
+        "tenant_id": "cloudtech",
+        "body": "Check the sample container registry.",
+        "author_id": 4
+      },
+      "actual_result": "HTTP 201",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_normal_use",
+      "method": "GET",
+      "url": "http://127.0.0.1:18082/api/articles",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": null,
+      "expected_status": 200,
+      "expected_result": "Return exactly the accessible article IDs ['c2ae6aec-0a08-4288-8880-7e9ff82c6ba9']",
+      "response_status": 200,
+      "response_body": [
+        {
+          "id": "c2ae6aec-0a08-4288-8880-7e9ff82c6ba9",
+          "title": "CyberSec lab runbook",
+          "department": "DevOps",
+          "author": "cybersec_devops",
+          "created_at": "2026-11-26T19:59:17.065028Z"
+        }
+      ],
+      "actual_result": "HTTP 200",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_normal_use",
+      "method": "GET",
+      "url": "http://127.0.0.1:18082/api/articles/c2ae6aec-0a08-4288-8880-7e9ff82c6ba9",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": null,
+      "expected_status": 200,
+      "expected_result": "HTTP 200",
+      "response_status": 200,
+      "response_body": {
+        "id": "c2ae6aec-0a08-4288-8880-7e9ff82c6ba9",
+        "title": "CyberSec lab runbook",
+        "department": "DevOps",
+        "author": "cybersec_devops",
+        "created_at": "2026-11-26T19:59:17.065028Z",
+        "tenant_id": "cybersec",
+        "body": "Rotate the sample firewall policy.",
+        "author_id": 1
+      },
+      "actual_result": "HTTP 200",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_normal_use",
+      "check": "Read returns the article created in the same organisation",
+      "expected_result": {
+        "id": "c2ae6aec-0a08-4288-8880-7e9ff82c6ba9",
+        "title": "CyberSec lab runbook",
+        "department": "DevOps",
+        "author": "cybersec_devops",
+        "created_at": "2026-11-26T19:59:17.065028Z",
+        "tenant_id": "cybersec",
+        "body": "Rotate the sample firewall policy.",
+        "author_id": 1
+      },
+      "actual_result": {
+        "id": "c2ae6aec-0a08-4288-8880-7e9ff82c6ba9",
+        "title": "CyberSec lab runbook",
+        "department": "DevOps",
+        "author": "cybersec_devops",
+        "created_at": "2026-11-26T19:59:17.065028Z",
+        "tenant_id": "cybersec",
+        "body": "Rotate the sample firewall policy.",
+        "author_id": 1
+      },
+      "matches": true
+    },
+    {
+      "scenario": "test_normal_use",
+      "method": "GET",
+      "url": "http://127.0.0.1:18082/api/articles?search=LAB+RUNBOOK",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": null,
+      "expected_status": 200,
+      "expected_result": "Return exactly the accessible article IDs ['c2ae6aec-0a08-4288-8880-7e9ff82c6ba9']",
+      "response_status": 200,
+      "response_body": [
+        {
+          "id": "c2ae6aec-0a08-4288-8880-7e9ff82c6ba9",
+          "title": "CyberSec lab runbook",
+          "department": "DevOps",
+          "author": "cybersec_devops",
+          "created_at": "2026-11-26T19:59:17.065028Z"
+        }
+      ],
+      "actual_result": "HTTP 200",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_normal_use",
+      "method": "GET",
+      "url": "http://127.0.0.1:18082/api/articles?search=firewall",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": null,
+      "expected_status": 200,
+      "expected_result": "Return exactly the accessible article IDs ['c2ae6aec-0a08-4288-8880-7e9ff82c6ba9']",
+      "response_status": 200,
+      "response_body": [
+        {
+          "id": "c2ae6aec-0a08-4288-8880-7e9ff82c6ba9",
+          "title": "CyberSec lab runbook",
+          "department": "DevOps",
+          "author": "cybersec_devops",
+          "created_at": "2026-11-26T19:59:17.065028Z"
+        }
+      ],
+      "actual_result": "HTTP 200",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_normal_use",
+      "method": "GET",
+      "url": "http://127.0.0.1:18082/api/articles?search=CloudTech+lab+runbook",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": null,
+      "expected_status": 200,
+      "expected_result": "Return exactly the accessible article IDs []",
+      "response_status": 200,
+      "response_body": [],
+      "actual_result": "HTTP 200",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_normal_use",
+      "method": "GET",
+      "url": "http://127.0.0.1:18082/api/articles",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": null,
+      "expected_status": 200,
+      "expected_result": "Return exactly the accessible article IDs ['4abe1dc4-96fa-4038-96e0-8f3dce45d335']",
+      "response_status": 200,
+      "response_body": [
+        {
+          "id": "4abe1dc4-96fa-4038-96e0-8f3dce45d335",
+          "title": "CloudTech lab runbook",
+          "department": "DevOps",
+          "author": "cloudtech_devops",
+          "created_at": "2026-11-26T19:59:17.075690Z"
+        }
+      ],
+      "actual_result": "HTTP 200",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_normal_use",
+      "method": "GET",
+      "url": "http://127.0.0.1:18082/api/articles/4abe1dc4-96fa-4038-96e0-8f3dce45d335",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": null,
+      "expected_status": 200,
+      "expected_result": "HTTP 200",
+      "response_status": 200,
+      "response_body": {
+        "id": "4abe1dc4-96fa-4038-96e0-8f3dce45d335",
+        "title": "CloudTech lab runbook",
+        "department": "DevOps",
+        "author": "cloudtech_devops",
+        "created_at": "2026-11-26T19:59:17.075690Z",
+        "tenant_id": "cloudtech",
+        "body": "Check the sample container registry.",
+        "author_id": 4
+      },
+      "actual_result": "HTTP 200",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_normal_use",
+      "check": "Read returns the article created in the same organisation",
+      "expected_result": {
+        "id": "4abe1dc4-96fa-4038-96e0-8f3dce45d335",
+        "title": "CloudTech lab runbook",
+        "department": "DevOps",
+        "author": "cloudtech_devops",
+        "created_at": "2026-11-26T19:59:17.075690Z",
+        "tenant_id": "cloudtech",
+        "body": "Check the sample container registry.",
+        "author_id": 4
+      },
+      "actual_result": {
+        "id": "4abe1dc4-96fa-4038-96e0-8f3dce45d335",
+        "title": "CloudTech lab runbook",
+        "department": "DevOps",
+        "author": "cloudtech_devops",
+        "created_at": "2026-11-26T19:59:17.075690Z",
+        "tenant_id": "cloudtech",
+        "body": "Check the sample container registry.",
+        "author_id": 4
+      },
+      "matches": true
+    },
+    {
+      "scenario": "test_normal_use",
+      "method": "GET",
+      "url": "http://127.0.0.1:18082/api/articles?search=LAB+RUNBOOK",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": null,
+      "expected_status": 200,
+      "expected_result": "Return exactly the accessible article IDs ['4abe1dc4-96fa-4038-96e0-8f3dce45d335']",
+      "response_status": 200,
+      "response_body": [
+        {
+          "id": "4abe1dc4-96fa-4038-96e0-8f3dce45d335",
+          "title": "CloudTech lab runbook",
+          "department": "DevOps",
+          "author": "cloudtech_devops",
+          "created_at": "2026-11-26T19:59:17.075690Z"
+        }
+      ],
+      "actual_result": "HTTP 200",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_normal_use",
+      "method": "GET",
+      "url": "http://127.0.0.1:18082/api/articles?search=registry",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": null,
+      "expected_status": 200,
+      "expected_result": "Return exactly the accessible article IDs ['4abe1dc4-96fa-4038-96e0-8f3dce45d335']",
+      "response_status": 200,
+      "response_body": [
+        {
+          "id": "4abe1dc4-96fa-4038-96e0-8f3dce45d335",
+          "title": "CloudTech lab runbook",
+          "department": "DevOps",
+          "author": "cloudtech_devops",
+          "created_at": "2026-11-26T19:59:17.075690Z"
+        }
+      ],
+      "actual_result": "HTTP 200",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_normal_use",
+      "method": "GET",
+      "url": "http://127.0.0.1:18082/api/articles?search=CyberSec+lab+runbook",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": null,
+      "expected_status": 200,
+      "expected_result": "Return exactly the accessible article IDs []",
+      "response_status": 200,
+      "response_body": [],
+      "actual_result": "HTTP 200",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_normal_use",
+      "method": "POST",
+      "url": "http://127.0.0.1:18082/api/auth/login",
+      "request_headers": {},
+      "request_body": {
+        "username": "cybersec_admin",
+        "password": "<redacted>"
+      },
+      "expected_status": 200,
+      "expected_result": "Return a bearer JWT for the synthetic account",
+      "response_status": 200,
+      "response_body": {
+        "access_token": "<redacted>",
+        "token_type": "bearer"
+      },
+      "actual_result": "HTTP 200",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_normal_use",
+      "method": "DELETE",
+      "url": "http://127.0.0.1:18082/api/articles/c2ae6aec-0a08-4288-8880-7e9ff82c6ba9",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": null,
+      "expected_status": [
+        204,
+        404
+      ],
+      "expected_result": "Remove only the article created by this test, or confirm it is already absent",
+      "response_status": 204,
+      "response_body": null,
+      "actual_result": "HTTP 204",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_normal_use",
+      "method": "POST",
+      "url": "http://127.0.0.1:18082/api/auth/login",
+      "request_headers": {},
+      "request_body": {
+        "username": "cloudtech_admin",
+        "password": "<redacted>"
+      },
+      "expected_status": 200,
+      "expected_result": "Return a bearer JWT for the synthetic account",
+      "response_status": 200,
+      "response_body": {
+        "access_token": "<redacted>",
+        "token_type": "bearer"
+      },
+      "actual_result": "HTTP 200",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_normal_use",
+      "method": "DELETE",
+      "url": "http://127.0.0.1:18082/api/articles/4abe1dc4-96fa-4038-96e0-8f3dce45d335",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": null,
+      "expected_status": [
+        204,
+        404
+      ],
+      "expected_result": "Remove only the article created by this test, or confirm it is already absent",
+      "response_status": 204,
+      "response_body": null,
+      "actual_result": "HTTP 204",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_normal_use",
+      "method": "GET",
+      "url": "http://127.0.0.1:18082/api/usage",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": null,
+      "expected_status": 200,
+      "expected_result": "Free reports 0 articles with limit 5",
+      "response_status": 200,
+      "response_body": {
+        "tenant_id": "cybersec",
+        "organisation": "CyberSec Solutions",
+        "plan": "Free",
+        "article_limit": 5,
+        "current": 0
+      },
+      "actual_result": "HTTP 200",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_normal_use",
+      "method": "GET",
+      "url": "http://127.0.0.1:18082/api/usage",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": null,
+      "expected_status": 200,
+      "expected_result": "Pro reports 0 articles with limit None",
+      "response_status": 200,
+      "response_body": {
+        "tenant_id": "cloudtech",
+        "organisation": "CloudTech Solutions",
+        "plan": "Pro",
+        "article_limit": null,
+        "current": 0
+      },
+      "actual_result": "HTTP 200",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_tenant_isolation",
+      "method": "POST",
+      "url": "http://127.0.0.1:18082/api/auth/login",
+      "request_headers": {},
+      "request_body": {
+        "username": "cybersec_devops",
+        "password": "<redacted>"
+      },
+      "expected_status": 200,
+      "expected_result": "Return a bearer JWT for the synthetic account",
+      "response_status": 200,
+      "response_body": {
+        "access_token": "<redacted>",
+        "token_type": "bearer"
+      },
+      "actual_result": "HTTP 200",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_tenant_isolation",
+      "method": "POST",
+      "url": "http://127.0.0.1:18082/api/auth/login",
+      "request_headers": {},
+      "request_body": {
+        "username": "cloudtech_devops",
+        "password": "<redacted>"
+      },
+      "expected_status": 200,
+      "expected_result": "Return a bearer JWT for the synthetic account",
+      "response_status": 200,
+      "response_body": {
+        "access_token": "<redacted>",
+        "token_type": "bearer"
+      },
+      "actual_result": "HTTP 200",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_tenant_isolation",
+      "method": "GET",
+      "url": "http://127.0.0.1:18082/api/usage",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": null,
+      "expected_status": 200,
+      "expected_result": "Free reports 0 articles with limit 5",
+      "response_status": 200,
+      "response_body": {
+        "tenant_id": "cybersec",
+        "organisation": "CyberSec Solutions",
+        "plan": "Free",
+        "article_limit": 5,
+        "current": 0
+      },
+      "actual_result": "HTTP 200",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_tenant_isolation",
+      "method": "GET",
+      "url": "http://127.0.0.1:18082/api/usage",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": null,
+      "expected_status": 200,
+      "expected_result": "Pro reports 0 articles with limit None",
+      "response_status": 200,
+      "response_body": {
+        "tenant_id": "cloudtech",
+        "organisation": "CloudTech Solutions",
+        "plan": "Pro",
+        "article_limit": null,
+        "current": 0
+      },
+      "actual_result": "HTTP 200",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_tenant_isolation",
+      "method": "POST",
+      "url": "http://127.0.0.1:18082/api/articles",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": {
+        "title": "CloudTech backup guide",
+        "body": "Protected synthetic instructions."
+      },
+      "expected_status": 201,
+      "expected_result": "HTTP 201",
+      "response_status": 201,
+      "response_body": {
+        "id": "173ef6f0-66d0-48df-a70c-e374b6eabc17",
+        "title": "CloudTech backup guide",
+        "department": "DevOps",
+        "author": "cloudtech_devops",
+        "created_at": "2026-11-26T19:59:18.515000Z",
+        "tenant_id": "cloudtech",
+        "body": "Protected synthetic instructions.",
+        "author_id": 4
+      },
+      "actual_result": "HTTP 201",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_tenant_isolation",
+      "method": "GET",
+      "url": "http://127.0.0.1:18082/api/articles/173ef6f0-66d0-48df-a70c-e374b6eabc17",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": null,
+      "expected_status": 200,
+      "expected_result": "HTTP 200",
+      "response_status": 200,
+      "response_body": {
+        "id": "173ef6f0-66d0-48df-a70c-e374b6eabc17",
+        "title": "CloudTech backup guide",
+        "department": "DevOps",
+        "author": "cloudtech_devops",
+        "created_at": "2026-11-26T19:59:18.515000Z",
+        "tenant_id": "cloudtech",
+        "body": "Protected synthetic instructions.",
+        "author_id": 4
+      },
+      "actual_result": "HTTP 200",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_tenant_isolation",
+      "method": "GET",
+      "url": "http://127.0.0.1:18082/api/articles/173ef6f0-66d0-48df-a70c-e374b6eabc17",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": null,
+      "expected_status": 404,
+      "expected_result": "HTTP 404",
+      "response_status": 404,
+      "response_body": {
+        "error": "NOT_FOUND",
+        "message": "Article not found."
+      },
+      "actual_result": "HTTP 404",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_tenant_isolation",
+      "check": "Cross-tenant response exposes only the generic error",
+      "expected_result": {
+        "error": "NOT_FOUND",
+        "message": "Article not found."
+      },
+      "actual_result": {
+        "error": "NOT_FOUND",
+        "message": "Article not found."
+      },
+      "matches": true
+    },
+    {
+      "scenario": "test_tenant_isolation",
+      "method": "DELETE",
+      "url": "http://127.0.0.1:18082/api/articles/173ef6f0-66d0-48df-a70c-e374b6eabc17",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": null,
+      "expected_status": 404,
+      "expected_result": "HTTP 404",
+      "response_status": 404,
+      "response_body": {
+        "error": "NOT_FOUND",
+        "message": "Article not found."
+      },
+      "actual_result": "HTTP 404",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_tenant_isolation",
+      "check": "Cross-tenant response exposes only the generic error",
+      "expected_result": {
+        "error": "NOT_FOUND",
+        "message": "Article not found."
+      },
+      "actual_result": {
+        "error": "NOT_FOUND",
+        "message": "Article not found."
+      },
+      "matches": true
+    },
+    {
+      "scenario": "test_tenant_isolation",
+      "method": "POST",
+      "url": "http://127.0.0.1:18082/api/auth/login",
+      "request_headers": {},
+      "request_body": {
+        "username": "cloudtech_devops",
+        "password": "<redacted>"
+      },
+      "expected_status": 200,
+      "expected_result": "Return a bearer JWT for the synthetic account",
+      "response_status": 200,
+      "response_body": {
+        "access_token": "<redacted>",
+        "token_type": "bearer"
+      },
+      "actual_result": "HTTP 200",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_tenant_isolation",
+      "method": "GET",
+      "url": "http://127.0.0.1:18082/api/articles/173ef6f0-66d0-48df-a70c-e374b6eabc17",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": null,
+      "expected_status": 200,
+      "expected_result": "HTTP 200",
+      "response_status": 200,
+      "response_body": {
+        "id": "173ef6f0-66d0-48df-a70c-e374b6eabc17",
+        "title": "CloudTech backup guide",
+        "department": "DevOps",
+        "author": "cloudtech_devops",
+        "created_at": "2026-11-26T19:59:18.515000Z",
+        "tenant_id": "cloudtech",
+        "body": "Protected synthetic instructions.",
+        "author_id": 4
+      },
+      "actual_result": "HTTP 200",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_tenant_isolation",
+      "check": "Original CloudTech article survives unchanged",
+      "expected_result": {
+        "id": "173ef6f0-66d0-48df-a70c-e374b6eabc17",
+        "title": "CloudTech backup guide",
+        "department": "DevOps",
+        "author": "cloudtech_devops",
+        "created_at": "2026-11-26T19:59:18.515000Z",
+        "tenant_id": "cloudtech",
+        "body": "Protected synthetic instructions.",
+        "author_id": 4
+      },
+      "actual_result": {
+        "id": "173ef6f0-66d0-48df-a70c-e374b6eabc17",
+        "title": "CloudTech backup guide",
+        "department": "DevOps",
+        "author": "cloudtech_devops",
+        "created_at": "2026-11-26T19:59:18.515000Z",
+        "tenant_id": "cloudtech",
+        "body": "Protected synthetic instructions.",
+        "author_id": 4
+      },
+      "matches": true
+    },
+    {
+      "scenario": "test_tenant_isolation",
+      "method": "POST",
+      "url": "http://127.0.0.1:18082/api/auth/login",
+      "request_headers": {},
+      "request_body": {
+        "username": "cloudtech_admin",
+        "password": "<redacted>"
+      },
+      "expected_status": 200,
+      "expected_result": "Return a bearer JWT for the synthetic account",
+      "response_status": 200,
+      "response_body": {
+        "access_token": "<redacted>",
+        "token_type": "bearer"
+      },
+      "actual_result": "HTTP 200",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_tenant_isolation",
+      "method": "DELETE",
+      "url": "http://127.0.0.1:18082/api/articles/173ef6f0-66d0-48df-a70c-e374b6eabc17",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": null,
+      "expected_status": [
+        204,
+        404
+      ],
+      "expected_result": "Remove only the article created by this test, or confirm it is already absent",
+      "response_status": 204,
+      "response_body": null,
+      "actual_result": "HTTP 204",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_tenant_isolation",
+      "method": "GET",
+      "url": "http://127.0.0.1:18082/api/usage",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": null,
+      "expected_status": 200,
+      "expected_result": "Free reports 0 articles with limit 5",
+      "response_status": 200,
+      "response_body": {
+        "tenant_id": "cybersec",
+        "organisation": "CyberSec Solutions",
+        "plan": "Free",
+        "article_limit": 5,
+        "current": 0
+      },
+      "actual_result": "HTTP 200",
+      "status_matches": true
+    },
+    {
+      "scenario": "test_tenant_isolation",
+      "method": "GET",
+      "url": "http://127.0.0.1:18082/api/usage",
+      "request_headers": {
+        "Authorization": "<redacted>"
+      },
+      "request_body": null,
+      "expected_status": 200,
+      "expected_result": "Pro reports 0 articles with limit None",
+      "response_status": 200,
+      "response_body": {
+        "tenant_id": "cloudtech",
+        "organisation": "CloudTech Solutions",
+        "plan": "Pro",
+        "article_limit": null,
+        "current": 0
+      },
+      "actual_result": "HTTP 200",
+      "status_matches": true
+    }
+  ]
+}
