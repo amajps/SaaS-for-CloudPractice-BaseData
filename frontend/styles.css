@@ -1,0 +1,143 @@
+:root {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: #17223a;
+  background: #f4f6fb;
+  line-height: 1.5;
+  --navy: #122341;
+  --accent: #274dd2;
+  --muted: #54617a;
+  --border: #dce2ed;
+  --surface: #fff;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+h1, h2, p { margin: 0; }
+h1 { font-size: clamp(1.85rem, 4vw, 2.55rem); line-height: 1.14; letter-spacing: -.035em; }
+h2 { font-size: 1.35rem; line-height: 1.25; letter-spacing: -.015em; }
+button, input, textarea, select { font: inherit; }
+button {
+  cursor: pointer;
+  border: 1px solid var(--border);
+  border-radius: .5rem;
+  background: var(--surface);
+  color: inherit;
+  padding: .58rem .9rem;
+  font-weight: 650;
+}
+button:hover { background: #edf1fa; }
+button:disabled { opacity: .65; cursor: wait; }
+:focus-visible { outline: 3px solid #688bff; outline-offset: 3px; }
+.primary { border-color: var(--accent); background: var(--accent); color: white; }
+.primary:hover { background: #1d3aab; }
+.danger { color: #9e2140; border-color: #f2bac7; }
+.danger:hover { background: #fff0f3; }
+label { display: grid; gap: .35rem; font-size: .94rem; font-weight: 650; }
+input, select, textarea {
+  width: 100%;
+  padding: .63rem .75rem;
+  border: 1px solid #bdc8dc;
+  border-radius: .48rem;
+  background: white;
+  color: #17223a;
+  font-weight: 400;
+}
+textarea { resize: vertical; }
+.form { display: grid; gap: 1.15rem; }
+.form h2 { margin-bottom: .4rem; }
+.wordmark { display: flex; align-items: center; gap: .65rem; font-size: 1.25rem; font-weight: 760; }
+.brand-icon {
+  position: relative;
+  width: 1.8rem;
+  height: 1.8rem;
+  border-radius: .45rem;
+  background: #9fb3ff;
+}
+.brand-icon::before, .brand-icon::after {
+  content: "";
+  position: absolute;
+  left: .45rem;
+  width: .9rem;
+  height: .36rem;
+  border: 2px solid #122341;
+  border-radius: .18rem;
+}
+.brand-icon::before { top: .42rem; }
+.brand-icon::after { bottom: .42rem; }
+.login-shell {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100dvh;
+}
+.login-brand {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3rem;
+  padding: clamp(2rem, 8vw, 8rem);
+  background: radial-gradient(ellipse at 0 100%, #243f86, transparent 72%), var(--navy);
+  color: #fff;
+}
+.login-brand h1 { max-width: 12ch; font-size: clamp(2.25rem, 4.6vw, 4.5rem); }
+.login-brand p { color: #c8d4f4; max-width: 32ch; margin-top: 1rem; }
+.login-panel { display: grid; place-items: center; background: var(--surface); padding: 2rem; }
+.login-panel form { width: min(100%, 23rem); }
+.login-panel .primary { margin-top: .25rem; }
+.workspace { display: grid; grid-template-columns: 15.5rem minmax(0, 1fr); min-height: 100dvh; }
+.sidebar { display: flex; flex-direction: column; gap: 2rem; padding: 1.8rem 1.35rem; background: var(--navy); color: white; }
+.sidebar-org, .sidebar-account { display: grid; gap: .35rem; overflow-wrap: anywhere; }
+.sidebar-org { border-top: 1px solid #425575; padding-top: 1.3rem; }
+.sidebar-account { margin-top: auto; color: #c8d4f4; }
+.sidebar-account strong { color: white; }
+.sidebar .caption { color: #c8d4f4; }
+.sidebar-button { color: white; background: transparent; border-color: #7587aa; margin-top: .65rem; justify-self: start; }
+.sidebar-button:hover { background: #273b63; }
+.dashboard { width: min(100%, 75rem); margin: 0 auto; padding: clamp(1.3rem, 4vw, 3.5rem); }
+.dashboard-header, .article-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.dashboard-header { margin-bottom: 1.65rem; }
+.dashboard-header p { color: var(--muted); margin-top: .4rem; }
+.usage-card, .article-panel { background: var(--surface); border: 1px solid var(--border); border-radius: .85rem; }
+.usage-card { display: flex; gap: clamp(1.2rem, 5vw, 4rem); flex-wrap: wrap; padding: 1.15rem 1.4rem; margin-bottom: 1.5rem; }
+.caption { font-size: .875rem; color: var(--muted); }
+.usage-card strong { display: block; margin-top: .15rem; }
+progress { display: block; accent-color: var(--accent); height: .5rem; width: 100%; margin-top: .35rem; }
+.article-toolbar { padding: 1.2rem 1.4rem; border-bottom: 1px solid var(--border); }
+.article-toolbar form { width: min(18rem, 100%); }
+.article-list { list-style: none; margin: 0; padding: 0; }
+.article-list li + li { border-top: 1px solid var(--border); }
+.article-link {
+  display: grid;
+  gap: .3rem;
+  width: 100%;
+  padding: 1rem 1.4rem;
+  border: 0;
+  border-radius: 0;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.article-list li:last-child .article-link { border-radius: 0 0 .85rem .85rem; }
+.article-link span:last-child { color: var(--muted); font-size: .875rem; font-weight: 400; }
+.error { padding: .7rem .85rem; background: #fff0f3; color: #861936; border-radius: .45rem; overflow-wrap: anywhere; }
+.inset { margin: 1rem 1.4rem; }
+.empty-state { padding: 2rem 1.4rem; color: var(--muted); }
+dialog { width: min(42rem, calc(100% - 2rem)); max-height: 90dvh; padding: 0; border: 1px solid var(--border); border-radius: .85rem; color: inherit; }
+dialog::backdrop { background: rgb(13 25 54 / .65); }
+.dialog-content { padding: clamp(1.25rem, 4vw, 2rem); }
+.dialog-content h2 { overflow-wrap: anywhere; }
+.dialog-actions { display: flex; gap: .65rem; justify-content: flex-end; flex-wrap: wrap; }
+.detail-meta { color: var(--muted); margin-top: .55rem; }
+.detail-body { white-space: pre-wrap; overflow-wrap: anywhere; border-block: 1px solid var(--border); margin: 1.2rem 0; padding: 1.2rem 0; }
+.move-form { display: flex; gap: .65rem; align-items: flex-end; flex-wrap: wrap; margin-bottom: 1.2rem; }
+#detail-error { margin-bottom: 1rem; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); }
+@media (max-width: 700px) {
+  .login-shell, .workspace { grid-template-columns: 1fr; }
+  .login-shell { min-height: auto; }
+  .login-brand { gap: 1.25rem; }
+  .login-brand h1 { max-width: 21ch; }
+  .sidebar { gap: 1rem; }
+  .sidebar-org { padding-top: .75rem; }
+  .sidebar-account { grid-template-columns: 1fr auto; align-items: center; }
+  .sidebar-account .caption, .sidebar-account strong, #access { grid-column: 1; }
+  .sidebar-button { grid-column: 2; grid-row: 1 / 4; margin: 0; }
+}

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="BaseData internal knowledge base">
+  <title>BaseData</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main class="login-shell" id="login-view">
+    <section class="login-brand" aria-labelledby="login-title">
+      <span class="wordmark"><span class="brand-icon" aria-hidden="true"></span>BaseData</span>
+      <div>
+        <h1 id="login-title">Your organisation’s knowledge base</h1>
+        <p>Find technical documentation and share what your team learns.</p>
+      </div>
+    </section>
+    <section class="login-panel" aria-labelledby="login-heading">
+      <form id="login-form" class="form">
+        <h2 id="login-heading">Sign in</h2>
+        <label>Username<input name="username" required autocomplete="username" maxlength="80"></label>
+        <label>Password<input name="password" type="password" required autocomplete="current-password" maxlength="256"></label>
+        <p id="login-error" class="error" role="alert" hidden></p>
+        <button type="submit" class="primary">Sign in</button>
+      </form>
+    </section>
+  </main>
+
+  <div id="dashboard-view" class="workspace" hidden>
+    <aside class="sidebar">
+      <span class="wordmark"><span class="brand-icon" aria-hidden="true"></span>BaseData</span>
+      <div class="sidebar-org">
+        <span class="caption">Organisation</span>
+        <strong id="organisation"></strong>
+      </div>
+      <div class="sidebar-account">
+        <span class="caption">Signed in as</span>
+        <strong id="username"></strong>
+        <span id="access"></span>
+        <button id="logout" class="sidebar-button" type="button">Sign out</button>
+      </div>
+    </aside>
+
+    <main class="dashboard">
+      <header class="dashboard-header">
+        <div>
+          <h1>Knowledge base</h1>
+          <p>Internal documentation and team articles</p>
+        </div>
+        <button id="new-article" class="primary" type="button"><span aria-hidden="true">+</span> Create article</button>
+      </header>
+
+      <section class="usage-card" aria-label="Subscription and usage">
+        <div>
+          <p class="caption">Subscription</p>
+          <strong id="plan">Loading…</strong>
+        </div>
+        <div class="usage-count">
+          <p class="caption">Organisation usage</p>
+          <strong id="usage">Loading…</strong>
+          <progress id="usage-meter" aria-label="Article allowance used" hidden></progress>
+        </div>
+      </section>
+
+      <section class="article-panel" aria-labelledby="article-heading">
+        <header class="article-toolbar">
+          <h2 id="article-heading">Articles</h2>
+          <form id="search-form" role="search">
+            <label class="sr-only" for="search">Search articles</label>
+            <input id="search" type="search" placeholder="Search title or body" maxlength="200">
+          </form>
+        </header>
+        <p id="dashboard-error" class="error inset" role="alert" hidden></p>
+        <p id="article-state" class="empty-state" role="status">Loading articles…</p>
+        <ul id="articles" class="article-list"></ul>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="create-dialog" aria-labelledby="create-heading">
+    <form id="create-form" class="form dialog-content">
+      <h2 id="create-heading">Create article</h2>
+      <label>Title<input name="title" required maxlength="160"></label>
+      <label>Body<textarea name="body" required maxlength="20000" rows="8"></textarea></label>
+      <label id="create-department" hidden>Department
+        <select name="department">
+          <option>DevOps</option>
+          <option>Security</option>
+        </select>
+      </label>
+      <p id="create-error" class="error" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button type="button" data-close>Cancel</button>
+        <button type="submit" class="primary">Create article</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="detail-dialog" aria-labelledby="detail-heading">
+    <section class="dialog-content">
+      <h2 id="detail-heading"></h2>
+      <p id="detail-meta" class="detail-meta"></p>
+      <div id="detail-body" class="detail-body"></div>
+      <form id="move-form" class="move-form" hidden>
+        <label>Department
+          <select name="department">
+            <option>DevOps</option>
+            <option>Security</option>
+          </select>
+        </label>
+        <button type="submit">Save department</button>
+      </form>
+      <p id="detail-error" class="error" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button type="button" data-close>Close</button>
+        <button type="button" id="delete-article" class="danger">Delete article</button>
+      </div>
+    </section>
+  </dialog>
+</body>
+</html>
