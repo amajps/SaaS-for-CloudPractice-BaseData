@@ -1,0 +1,1156 @@
+{
+  "status": "passed",
+  "deployment": "native-uvicorn",
+  "started_utc": "2026-12-06T10:08:40.498747+00:00",
+  "base_url": "http://127.0.0.1:18089",
+  "project": "basedata-recovery-262dd74945",
+  "volumes": {
+    "original": "basedata-recovery-262dd74945-original",
+    "empty": "basedata-recovery-262dd74945-empty",
+    "restored": "basedata-recovery-262dd74945-restored"
+  },
+  "objectives_seconds": {
+    "rto": 120,
+    "rpo": 300
+  },
+  "events": [
+    {
+      "phase": "before_backup",
+      "time_utc": "2026-12-06T10:08:43.838958+00:00",
+      "method": "GET",
+      "url": "http://127.0.0.1:18089/api/health",
+      "request_body": null,
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected_result": "Application is ready",
+      "response_body": {
+        "status": "ok"
+      }
+    },
+    {
+      "phase": "before_backup",
+      "time_utc": "2026-12-06T10:08:44.088024+00:00",
+      "method": "POST",
+      "url": "http://127.0.0.1:18089/api/auth/login",
+      "request_body": {
+        "username": "cloudtech_devops",
+        "password": "<redacted>"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected_result": "Authenticate to the CloudTech Pro tenant",
+      "response_body": {
+        "access_token": "<redacted>",
+        "token_type": "bearer"
+      }
+    },
+    {
+      "phase": "before_backup",
+      "time_utc": "2026-12-06T10:08:44.117218+00:00",
+      "method": "GET",
+      "url": "http://127.0.0.1:18089/api/articles",
+      "request_body": null,
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected_result": "List exactly the expected 0 CloudTech records",
+      "response_body": []
+    },
+    {
+      "phase": "before_backup",
+      "check": "List matches expected IDs",
+      "expected": [],
+      "actual": []
+    },
+    {
+      "phase": "before_backup",
+      "time_utc": "2026-12-06T10:08:44.126399+00:00",
+      "method": "POST",
+      "url": "http://127.0.0.1:18089/api/articles",
+      "request_body": {
+        "title": "PW7–8 record 1 (before backup)",
+        "body": "Synthetic recovery lab content for record 1. Phase: before backup."
+      },
+      "expected_status": 201,
+      "actual_status": 201,
+      "expected_result": "Store a distinct CloudTech article",
+      "response_body": {
+        "id": "b8715ffe-0c0d-4d20-8a30-0b791c31ae30",
+        "title": "PW7–8 record 1 (before backup)",
+        "department": "DevOps",
+        "author": "cloudtech_devops",
+        "created_at": "2026-12-06T10:08:44.121728Z",
+        "tenant_id": "cloudtech",
+        "body": "Synthetic recovery lab content for record 1. Phase: before backup.",
+        "author_id": 4
+      }
+    },
+    {
+      "phase": "before_backup",
+      "time_utc": "2026-12-06T10:08:44.134399+00:00",
+      "method": "POST",
+      "url": "http://127.0.0.1:18089/api/articles",
+      "request_body": {
+        "title": "PW7–8 record 2 (before backup)",
+        "body": "Synthetic recovery lab content for record 2. Phase: before backup."
+      },
+      "expected_status": 201,
+      "actual_status": 201,
+      "expected_result": "Store a distinct CloudTech article",
+      "response_body": {
+        "id": "771171fe-991e-4d57-bd42-ccf766246cb3",
+        "title": "PW7–8 record 2 (before backup)",
+        "department": "DevOps",
+        "author": "cloudtech_devops",
+        "created_at": "2026-12-06T10:08:44.129398Z",
+        "tenant_id": "cloudtech",
+        "body": "Synthetic recovery lab content for record 2. Phase: before backup.",
+        "author_id": 4
+      }
+    },
+    {
+      "phase": "before_backup",
+      "time_utc": "2026-12-06T10:08:44.141356+00:00",
+      "method": "POST",
+      "url": "http://127.0.0.1:18089/api/articles",
+      "request_body": {
+        "title": "PW7–8 record 3 (before backup)",
+        "body": "Synthetic recovery lab content for record 3. Phase: before backup."
+      },
+      "expected_status": 201,
+      "actual_status": 201,
+      "expected_result": "Store a distinct CloudTech article",
+      "response_body": {
+        "id": "87621dd4-0c48-48a0-b3c5-e3b0c770f8a5",
+        "title": "PW7–8 record 3 (before backup)",
+        "department": "DevOps",
+        "author": "cloudtech_devops",
+        "created_at": "2026-12-06T10:08:44.137558Z",
+        "tenant_id": "cloudtech",
+        "body": "Synthetic recovery lab content for record 3. Phase: before backup.",
+        "author_id": 4
+      }
+    },
+    {
+      "phase": "before_backup",
+      "time_utc": "2026-12-06T10:08:44.149190+00:00",
+      "method": "POST",
+      "url": "http://127.0.0.1:18089/api/articles",
+      "request_body": {
+        "title": "PW7–8 record 4 (before backup)",
+        "body": "Synthetic recovery lab content for record 4. Phase: before backup."
+      },
+      "expected_status": 201,
+      "actual_status": 201,
+      "expected_result": "Store a distinct CloudTech article",
+      "response_body": {
+        "id": "bd437411-0c74-4efa-a84f-ed04b12afd0e",
+        "title": "PW7–8 record 4 (before backup)",
+        "department": "DevOps",
+        "author": "cloudtech_devops",
+        "created_at": "2026-12-06T10:08:44.144885Z",
+        "tenant_id": "cloudtech",
+        "body": "Synthetic recovery lab content for record 4. Phase: before backup.",
+        "author_id": 4
+      }
+    },
+    {
+      "phase": "before_backup",
+      "time_utc": "2026-12-06T10:08:44.157676+00:00",
+      "method": "POST",
+      "url": "http://127.0.0.1:18089/api/articles",
+      "request_body": {
+        "title": "PW7–8 record 5 (before backup)",
+        "body": "Synthetic recovery lab content for record 5. Phase: before backup."
+      },
+      "expected_status": 201,
+      "actual_status": 201,
+      "expected_result": "Store a distinct CloudTech article",
+      "response_body": {
+        "id": "c7080ed8-a243-44ae-8541-9204b580c8b3",
+        "title": "PW7–8 record 5 (before backup)",
+        "department": "DevOps",
+        "author": "cloudtech_devops",
+        "created_at": "2026-12-06T10:08:44.153189Z",
+        "tenant_id": "cloudtech",
+        "body": "Synthetic recovery lab content for record 5. Phase: before backup.",
+        "author_id": 4
+      }
+    },
+    {
+      "phase": "before_backup",
+      "time_utc": "2026-12-06T10:08:44.162984+00:00",
+      "method": "GET",
+      "url": "http://127.0.0.1:18089/api/articles",
+      "request_body": null,
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected_result": "List exactly the expected 5 CloudTech records",
+      "response_body": [
+        {
+          "id": "c7080ed8-a243-44ae-8541-9204b580c8b3",
+          "title": "PW7–8 record 5 (before backup)",
+          "department": "DevOps",
+          "author": "cloudtech_devops",
+          "created_at": "2026-12-06T10:08:44.153189Z"
+        },
+        {
+          "id": "bd437411-0c74-4efa-a84f-ed04b12afd0e",
+          "title": "PW7–8 record 4 (before backup)",
+          "department": "DevOps",
+          "author": "cloudtech_devops",
+          "created_at": "2026-12-06T10:08:44.144885Z"
+        },
+        {
+          "id": "87621dd4-0c48-48a0-b3c5-e3b0c770f8a5",
+          "title": "PW7–8 record 3 (before backup)",
+          "department": "DevOps",
+          "author": "cloudtech_devops",
+          "created_at": "2026-12-06T10:08:44.137558Z"
+        },
+        {
+          "id": "771171fe-991e-4d57-bd42-ccf766246cb3",
+          "title": "PW7–8 record 2 (before backup)",
+          "department": "DevOps",
+          "author": "cloudtech_devops",
+          "created_at": "2026-12-06T10:08:44.129398Z"
+        },
+        {
+          "id": "b8715ffe-0c0d-4d20-8a30-0b791c31ae30",
+          "title": "PW7–8 record 1 (before backup)",
+          "department": "DevOps",
+          "author": "cloudtech_devops",
+          "created_at": "2026-12-06T10:08:44.121728Z"
+        }
+      ]
+    },
+    {
+      "phase": "before_backup",
+      "check": "List matches expected IDs",
+      "expected": [
+        "771171fe-991e-4d57-bd42-ccf766246cb3",
+        "87621dd4-0c48-48a0-b3c5-e3b0c770f8a5",
+        "b8715ffe-0c0d-4d20-8a30-0b791c31ae30",
+        "bd437411-0c74-4efa-a84f-ed04b12afd0e",
+        "c7080ed8-a243-44ae-8541-9204b580c8b3"
+      ],
+      "actual": [
+        "771171fe-991e-4d57-bd42-ccf766246cb3",
+        "87621dd4-0c48-48a0-b3c5-e3b0c770f8a5",
+        "b8715ffe-0c0d-4d20-8a30-0b791c31ae30",
+        "bd437411-0c74-4efa-a84f-ed04b12afd0e",
+        "c7080ed8-a243-44ae-8541-9204b580c8b3"
+      ]
+    },
+    {
+      "phase": "before_backup",
+      "time_utc": "2026-12-06T10:08:44.179874+00:00",
+      "method": "GET",
+      "url": "http://127.0.0.1:18089/api/articles/b8715ffe-0c0d-4d20-8a30-0b791c31ae30",
+      "request_body": null,
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected_result": "Article PW7–8 record 1 (before backup) is readable",
+      "response_body": {
+        "id": "b8715ffe-0c0d-4d20-8a30-0b791c31ae30",
+        "title": "PW7–8 record 1 (before backup)",
+        "department": "DevOps",
+        "author": "cloudtech_devops",
+        "created_at": "2026-12-06T10:08:44.121728Z",
+        "tenant_id": "cloudtech",
+        "body": "Synthetic recovery lab content for record 1. Phase: before backup.",
+        "author_id": 4
+      }
+    },
+    {
+      "phase": "before_backup",
+      "time_utc": "2026-12-06T10:08:44.195117+00:00",
+      "method": "GET",
+      "url": "http://127.0.0.1:18089/api/articles/771171fe-991e-4d57-bd42-ccf766246cb3",
+      "request_body": null,
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected_result": "Article PW7–8 record 2 (before backup) is readable",
+      "response_body": {
+        "id": "771171fe-991e-4d57-bd42-ccf766246cb3",
+        "title": "PW7–8 record 2 (before backup)",
+        "department": "DevOps",
+        "author": "cloudtech_devops",
+        "created_at": "2026-12-06T10:08:44.129398Z",
+        "tenant_id": "cloudtech",
+        "body": "Synthetic recovery lab content for record 2. Phase: before backup.",
+        "author_id": 4
+      }
+    },
+    {
+      "phase": "before_backup",
+      "time_utc": "2026-12-06T10:08:44.211123+00:00",
+      "method": "GET",
+      "url": "http://127.0.0.1:18089/api/articles/87621dd4-0c48-48a0-b3c5-e3b0c770f8a5",
+      "request_body": null,
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected_result": "Article PW7–8 record 3 (before backup) is readable",
+      "response_body": {
+        "id": "87621dd4-0c48-48a0-b3c5-e3b0c770f8a5",
+        "title": "PW7–8 record 3 (before backup)",
+        "department": "DevOps",
+        "author": "cloudtech_devops",
+        "created_at": "2026-12-06T10:08:44.137558Z",
+        "tenant_id": "cloudtech",
+        "body": "Synthetic recovery lab content for record 3. Phase: before backup.",
+        "author_id": 4
+      }
+    },
+    {
+      "phase": "before_backup",
+      "time_utc": "2026-12-06T10:08:44.226694+00:00",
+      "method": "GET",
+      "url": "http://127.0.0.1:18089/api/articles/bd437411-0c74-4efa-a84f-ed04b12afd0e",
+      "request_body": null,
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected_result": "Article PW7–8 record 4 (before backup) is readable",
+      "response_body": {
+        "id": "bd437411-0c74-4efa-a84f-ed04b12afd0e",
+        "title": "PW7–8 record 4 (before backup)",
+        "department": "DevOps",
+        "author": "cloudtech_devops",
+        "created_at": "2026-12-06T10:08:44.144885Z",
+        "tenant_id": "cloudtech",
+        "body": "Synthetic recovery lab content for record 4. Phase: before backup.",
+        "author_id": 4
+      }
+    },
+    {
+      "phase": "before_backup",
+      "time_utc": "2026-12-06T10:08:44.241513+00:00",
+      "method": "GET",
+      "url": "http://127.0.0.1:18089/api/articles/c7080ed8-a243-44ae-8541-9204b580c8b3",
+      "request_body": null,
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected_result": "Article PW7–8 record 5 (before backup) is readable",
+      "response_body": {
+        "id": "c7080ed8-a243-44ae-8541-9204b580c8b3",
+        "title": "PW7–8 record 5 (before backup)",
+        "department": "DevOps",
+        "author": "cloudtech_devops",
+        "created_at": "2026-12-06T10:08:44.153189Z",
+        "tenant_id": "cloudtech",
+        "body": "Synthetic recovery lab content for record 5. Phase: before backup.",
+        "author_id": 4
+      }
+    },
+    {
+      "phase": "before_backup",
+      "time_utc": "2026-12-06T10:08:45.871842+00:00",
+      "method": "GET",
+      "url": "http://127.0.0.1:18089/api/health",
+      "request_body": null,
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected_result": "Application is ready",
+      "response_body": {
+        "status": "ok"
+      }
+    },
+    {
+      "phase": "before_backup",
+      "time_utc": "2026-12-06T10:08:46.133153+00:00",
+      "method": "POST",
+      "url": "http://127.0.0.1:18089/api/auth/login",
+      "request_body": {
+        "username": "cloudtech_devops",
+        "password": "<redacted>"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected_result": "Authenticate to the CloudTech Pro tenant",
+      "response_body": {
+        "access_token": "<redacted>",
+        "token_type": "bearer"
+      }
+    },
+    {
+      "phase": "after_backup",
+      "time_utc": "2026-12-06T10:08:46.156697+00:00",
+      "method": "POST",
+      "url": "http://127.0.0.1:18089/api/articles",
+      "request_body": {
+        "title": "PW7–8 record 6 (after backup)",
+        "body": "Synthetic recovery lab content for record 6. Phase: after backup."
+      },
+      "expected_status": 201,
+      "actual_status": 201,
+      "expected_result": "Store a distinct CloudTech article",
+      "response_body": {
+        "id": "2ef1d52c-f631-4be2-a3fc-a15d76f981a5",
+        "title": "PW7–8 record 6 (after backup)",
+        "department": "DevOps",
+        "author": "cloudtech_devops",
+        "created_at": "2026-12-06T10:08:46.151698Z",
+        "tenant_id": "cloudtech",
+        "body": "Synthetic recovery lab content for record 6. Phase: after backup.",
+        "author_id": 4
+      }
+    },
+    {
+      "phase": "after_backup",
+      "time_utc": "2026-12-06T10:08:46.167288+00:00",
+      "method": "POST",
+      "url": "http://127.0.0.1:18089/api/articles",
+      "request_body": {
+        "title": "PW7–8 record 7 (after backup)",
+        "body": "Synthetic recovery lab content for record 7. Phase: after backup."
+      },
+      "expected_status": 201,
+      "actual_status": 201,
+      "expected_result": "Store a distinct CloudTech article",
+      "response_body": {
+        "id": "d352e72e-2419-4446-9edb-f3e9ab62864b",
+        "title": "PW7–8 record 7 (after backup)",
+        "department": "DevOps",
+        "author": "cloudtech_devops",
+        "created_at": "2026-12-06T10:08:46.162610Z",
+        "tenant_id": "cloudtech",
+        "body": "Synthetic recovery lab content for record 7. Phase: after backup.",
+        "author_id": 4
+      }
+    },
+    {
+      "phase": "after_backup",
+      "time_utc": "2026-12-06T10:08:46.183845+00:00",
+      "method": "GET",
+      "url": "http://127.0.0.1:18089/api/articles",
+      "request_body": null,
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected_result": "List exactly the expected 7 CloudTech records",
+      "response_body": [
+        {
+          "id": "d352e72e-2419-4446-9edb-f3e9ab62864b",
+          "title": "PW7–8 record 7 (after backup)",
+          "department": "DevOps",
+          "author": "cloudtech_devops",
+          "created_at": "2026-12-06T10:08:46.162610Z"
+        },
+        {
+          "id": "2ef1d52c-f631-4be2-a3fc-a15d76f981a5",
+          "title": "PW7–8 record 6 (after backup)",
+          "department": "DevOps",
+          "author": "cloudtech_devops",
+          "created_at": "2026-12-06T10:08:46.151698Z"
+        },
+        {
+          "id": "c7080ed8-a243-44ae-8541-9204b580c8b3",
+          "title": "PW7–8 record 5 (before backup)",
+          "department": "DevOps",
+          "author": "cloudtech_devops",
+          "created_at": "2026-12-06T10:08:44.153189Z"
+        },
+        {
+          "id": "bd437411-0c74-4efa-a84f-ed04b12afd0e",
+          "title": "PW7–8 record 4 (before backup)",
+          "department": "DevOps",
+          "author": "cloudtech_devops",
+          "created_at": "2026-12-06T10:08:44.144885Z"
+        },
+        {
+          "id": "87621dd4-0c48-48a0-b3c5-e3b0c770f8a5",
+          "title": "PW7–8 record 3 (before backup)",
+          "department": "DevOps",
+          "author": "cloudtech_devops",
+          "created_at": "2026-12-06T10:08:44.137558Z"
+        },
+        {
+          "id": "771171fe-991e-4d57-bd42-ccf766246cb3",
+          "title": "PW7–8 record 2 (before backup)",
+          "department": "DevOps",
+          "author": "cloudtech_devops",
+          "created_at": "2026-12-06T10:08:44.129398Z"
+        },
+        {
+          "id": "b8715ffe-0c0d-4d20-8a30-0b791c31ae30",
+          "title": "PW7–8 record 1 (before backup)",
+          "department": "DevOps",
+          "author": "cloudtech_devops",
+          "created_at": "2026-12-06T10:08:44.121728Z"
+        }
+      ]
+    },
+    {
+      "phase": "after_backup",
+      "check": "List matches expected IDs",
+      "expected": [
+        "2ef1d52c-f631-4be2-a3fc-a15d76f981a5",
+        "771171fe-991e-4d57-bd42-ccf766246cb3",
+        "87621dd4-0c48-48a0-b3c5-e3b0c770f8a5",
+        "b8715ffe-0c0d-4d20-8a30-0b791c31ae30",
+        "bd437411-0c74-4efa-a84f-ed04b12afd0e",
+        "c7080ed8-a243-44ae-8541-9204b580c8b3",
+        "d352e72e-2419-4446-9edb-f3e9ab62864b"
+      ],
+      "actual": [
+        "2ef1d52c-f631-4be2-a3fc-a15d76f981a5",
+        "771171fe-991e-4d57-bd42-ccf766246cb3",
+        "87621dd4-0c48-48a0-b3c5-e3b0c770f8a5",
+        "b8715ffe-0c0d-4d20-8a30-0b791c31ae30",
+        "bd437411-0c74-4efa-a84f-ed04b12afd0e",
+        "c7080ed8-a243-44ae-8541-9204b580c8b3",
+        "d352e72e-2419-4446-9edb-f3e9ab62864b"
+      ]
+    },
+    {
+      "phase": "simulated_failure",
+      "time_utc": "2026-12-06T10:08:49.035931+00:00",
+      "method": "GET",
+      "url": "http://127.0.0.1:18089/api/health",
+      "request_body": null,
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected_result": "Application is ready",
+      "response_body": {
+        "status": "ok"
+      }
+    },
+    {
+      "phase": "simulated_failure",
+      "time_utc": "2026-12-06T10:08:49.286626+00:00",
+      "method": "POST",
+      "url": "http://127.0.0.1:18089/api/auth/login",
+      "request_body": {
+        "username": "cloudtech_devops",
+        "password": "<redacted>"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected_result": "Authenticate to the CloudTech Pro tenant",
+      "response_body": {
+        "access_token": "<redacted>",
+        "token_type": "bearer"
+      }
+    },
+    {
+      "phase": "simulated_failure",
+      "time_utc": "2026-12-06T10:08:49.294925+00:00",
+      "method": "GET",
+      "url": "http://127.0.0.1:18089/api/articles",
+      "request_body": null,
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected_result": "List exactly the expected 0 CloudTech records",
+      "response_body": []
+    },
+    {
+      "phase": "simulated_failure",
+      "check": "List matches expected IDs",
+      "expected": [],
+      "actual": []
+    },
+    {
+      "phase": "simulated_failure",
+      "time_utc": "2026-12-06T10:08:49.300445+00:00",
+      "method": "GET",
+      "url": "http://127.0.0.1:18089/api/articles/b8715ffe-0c0d-4d20-8a30-0b791c31ae30",
+      "request_body": null,
+      "expected_status": 404,
+      "actual_status": 404,
+      "expected_result": "Article PW7–8 record 1 (before backup) is absent",
+      "response_body": {
+        "error": "NOT_FOUND",
+        "message": "Article not found."
+      }
+    },
+    {
+      "phase": "simulated_failure",
+      "time_utc": "2026-12-06T10:08:49.318173+00:00",
+      "method": "GET",
+      "url": "http://127.0.0.1:18089/api/articles/771171fe-991e-4d57-bd42-ccf766246cb3",
+      "request_body": null,
+      "expected_status": 404,
+      "actual_status": 404,
+      "expected_result": "Article PW7–8 record 2 (before backup) is absent",
+      "response_body": {
+        "error": "NOT_FOUND",
+        "message": "Article not found."
+      }
+    },
+    {
+      "phase": "simulated_failure",
+      "time_utc": "2026-12-06T10:08:49.333552+00:00",
+      "method": "GET",
+      "url": "http://127.0.0.1:18089/api/articles/87621dd4-0c48-48a0-b3c5-e3b0c770f8a5",
+      "request_body": null,
+      "expected_status": 404,
+      "actual_status": 404,
+      "expected_result": "Article PW7–8 record 3 (before backup) is absent",
+      "response_body": {
+        "error": "NOT_FOUND",
+        "message": "Article not found."
+      }
+    },
+    {
+      "phase": "simulated_failure",
+      "time_utc": "2026-12-06T10:08:49.338550+00:00",
+      "method": "GET",
+      "url": "http://127.0.0.1:18089/api/articles/bd437411-0c74-4efa-a84f-ed04b12afd0e",
+      "request_body": null,
+      "expected_status": 404,
+      "actual_status": 404,
+      "expected_result": "Article PW7–8 record 4 (before backup) is absent",
+      "response_body": {
+        "error": "NOT_FOUND",
+        "message": "Article not found."
+      }
+    },
+    {
+      "phase": "simulated_failure",
+      "time_utc": "2026-12-06T10:08:49.364482+00:00",
+      "method": "GET",
+      "url": "http://127.0.0.1:18089/api/articles/c7080ed8-a243-44ae-8541-9204b580c8b3",
+      "request_body": null,
+      "expected_status": 404,
+      "actual_status": 404,
+      "expected_result": "Article PW7–8 record 5 (before backup) is absent",
+      "response_body": {
+        "error": "NOT_FOUND",
+        "message": "Article not found."
+      }
+    },
+    {
+      "phase": "simulated_failure",
+      "time_utc": "2026-12-06T10:08:49.379530+00:00",
+      "method": "GET",
+      "url": "http://127.0.0.1:18089/api/articles/2ef1d52c-f631-4be2-a3fc-a15d76f981a5",
+      "request_body": null,
+      "expected_status": 404,
+      "actual_status": 404,
+      "expected_result": "Article PW7–8 record 6 (after backup) is absent",
+      "response_body": {
+        "error": "NOT_FOUND",
+        "message": "Article not found."
+      }
+    },
+    {
+      "phase": "simulated_failure",
+      "time_utc": "2026-12-06T10:08:49.383533+00:00",
+      "method": "GET",
+      "url": "http://127.0.0.1:18089/api/articles/d352e72e-2419-4446-9edb-f3e9ab62864b",
+      "request_body": null,
+      "expected_status": 404,
+      "actual_status": 404,
+      "expected_result": "Article PW7–8 record 7 (after backup) is absent",
+      "response_body": {
+        "error": "NOT_FOUND",
+        "message": "Article not found."
+      }
+    },
+    {
+      "phase": "recovered",
+      "time_utc": "2026-12-06T10:08:50.992039+00:00",
+      "method": "GET",
+      "url": "http://127.0.0.1:18089/api/health",
+      "request_body": null,
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected_result": "Application is ready",
+      "response_body": {
+        "status": "ok"
+      }
+    },
+    {
+      "phase": "recovered",
+      "time_utc": "2026-12-06T10:08:51.243740+00:00",
+      "method": "POST",
+      "url": "http://127.0.0.1:18089/api/auth/login",
+      "request_body": {
+        "username": "cloudtech_devops",
+        "password": "<redacted>"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected_result": "Authenticate to the CloudTech Pro tenant",
+      "response_body": {
+        "access_token": "<redacted>",
+        "token_type": "bearer"
+      }
+    },
+    {
+      "phase": "recovered",
+      "time_utc": "2026-12-06T10:08:51.249739+00:00",
+      "method": "GET",
+      "url": "http://127.0.0.1:18089/api/articles",
+      "request_body": null,
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected_result": "List exactly the expected 5 CloudTech records",
+      "response_body": [
+        {
+          "id": "c7080ed8-a243-44ae-8541-9204b580c8b3",
+          "title": "PW7–8 record 5 (before backup)",
+          "department": "DevOps",
+          "author": "cloudtech_devops",
+          "created_at": "2026-12-06T10:08:44.153189Z"
+        },
+        {
+          "id": "bd437411-0c74-4efa-a84f-ed04b12afd0e",
+          "title": "PW7–8 record 4 (before backup)",
+          "department": "DevOps",
+          "author": "cloudtech_devops",
+          "created_at": "2026-12-06T10:08:44.144885Z"
+        },
+        {
+          "id": "87621dd4-0c48-48a0-b3c5-e3b0c770f8a5",
+          "title": "PW7–8 record 3 (before backup)",
+          "department": "DevOps",
+          "author": "cloudtech_devops",
+          "created_at": "2026-12-06T10:08:44.137558Z"
+        },
+        {
+          "id": "771171fe-991e-4d57-bd42-ccf766246cb3",
+          "title": "PW7–8 record 2 (before backup)",
+          "department": "DevOps",
+          "author": "cloudtech_devops",
+          "created_at": "2026-12-06T10:08:44.129398Z"
+        },
+        {
+          "id": "b8715ffe-0c0d-4d20-8a30-0b791c31ae30",
+          "title": "PW7–8 record 1 (before backup)",
+          "department": "DevOps",
+          "author": "cloudtech_devops",
+          "created_at": "2026-12-06T10:08:44.121728Z"
+        }
+      ]
+    },
+    {
+      "phase": "recovered",
+      "check": "List matches expected IDs",
+      "expected": [
+        "771171fe-991e-4d57-bd42-ccf766246cb3",
+        "87621dd4-0c48-48a0-b3c5-e3b0c770f8a5",
+        "b8715ffe-0c0d-4d20-8a30-0b791c31ae30",
+        "bd437411-0c74-4efa-a84f-ed04b12afd0e",
+        "c7080ed8-a243-44ae-8541-9204b580c8b3"
+      ],
+      "actual": [
+        "771171fe-991e-4d57-bd42-ccf766246cb3",
+        "87621dd4-0c48-48a0-b3c5-e3b0c770f8a5",
+        "b8715ffe-0c0d-4d20-8a30-0b791c31ae30",
+        "bd437411-0c74-4efa-a84f-ed04b12afd0e",
+        "c7080ed8-a243-44ae-8541-9204b580c8b3"
+      ]
+    },
+    {
+      "phase": "recovered",
+      "time_utc": "2026-12-06T10:08:51.274388+00:00",
+      "method": "GET",
+      "url": "http://127.0.0.1:18089/api/articles/b8715ffe-0c0d-4d20-8a30-0b791c31ae30",
+      "request_body": null,
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected_result": "Article PW7–8 record 1 (before backup) is readable",
+      "response_body": {
+        "id": "b8715ffe-0c0d-4d20-8a30-0b791c31ae30",
+        "title": "PW7–8 record 1 (before backup)",
+        "department": "DevOps",
+        "author": "cloudtech_devops",
+        "created_at": "2026-12-06T10:08:44.121728Z",
+        "tenant_id": "cloudtech",
+        "body": "Synthetic recovery lab content for record 1. Phase: before backup.",
+        "author_id": 4
+      }
+    },
+    {
+      "phase": "recovered",
+      "check": "Recovered article exactly matches pre-backup API response",
+      "expected": {
+        "id": "b8715ffe-0c0d-4d20-8a30-0b791c31ae30",
+        "title": "PW7–8 record 1 (before backup)",
+        "department": "DevOps",
+        "author": "cloudtech_devops",
+        "created_at": "2026-12-06T10:08:44.121728Z",
+        "tenant_id": "cloudtech",
+        "body": "Synthetic recovery lab content for record 1. Phase: before backup.",
+        "author_id": 4
+      },
+      "actual": {
+        "id": "b8715ffe-0c0d-4d20-8a30-0b791c31ae30",
+        "title": "PW7–8 record 1 (before backup)",
+        "department": "DevOps",
+        "author": "cloudtech_devops",
+        "created_at": "2026-12-06T10:08:44.121728Z",
+        "tenant_id": "cloudtech",
+        "body": "Synthetic recovery lab content for record 1. Phase: before backup.",
+        "author_id": 4
+      }
+    },
+    {
+      "phase": "recovered",
+      "time_utc": "2026-12-06T10:08:51.279997+00:00",
+      "method": "GET",
+      "url": "http://127.0.0.1:18089/api/articles/771171fe-991e-4d57-bd42-ccf766246cb3",
+      "request_body": null,
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected_result": "Article PW7–8 record 2 (before backup) is readable",
+      "response_body": {
+        "id": "771171fe-991e-4d57-bd42-ccf766246cb3",
+        "title": "PW7–8 record 2 (before backup)",
+        "department": "DevOps",
+        "author": "cloudtech_devops",
+        "created_at": "2026-12-06T10:08:44.129398Z",
+        "tenant_id": "cloudtech",
+        "body": "Synthetic recovery lab content for record 2. Phase: before backup.",
+        "author_id": 4
+      }
+    },
+    {
+      "phase": "recovered",
+      "check": "Recovered article exactly matches pre-backup API response",
+      "expected": {
+        "id": "771171fe-991e-4d57-bd42-ccf766246cb3",
+        "title": "PW7–8 record 2 (before backup)",
+        "department": "DevOps",
+        "author": "cloudtech_devops",
+        "created_at": "2026-12-06T10:08:44.129398Z",
+        "tenant_id": "cloudtech",
+        "body": "Synthetic recovery lab content for record 2. Phase: before backup.",
+        "author_id": 4
+      },
+      "actual": {
+        "id": "771171fe-991e-4d57-bd42-ccf766246cb3",
+        "title": "PW7–8 record 2 (before backup)",
+        "department": "DevOps",
+        "author": "cloudtech_devops",
+        "created_at": "2026-12-06T10:08:44.129398Z",
+        "tenant_id": "cloudtech",
+        "body": "Synthetic recovery lab content for record 2. Phase: before backup.",
+        "author_id": 4
+      }
+    },
+    {
+      "phase": "recovered",
+      "time_utc": "2026-12-06T10:08:51.285166+00:00",
+      "method": "GET",
+      "url": "http://127.0.0.1:18089/api/articles/87621dd4-0c48-48a0-b3c5-e3b0c770f8a5",
+      "request_body": null,
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected_result": "Article PW7–8 record 3 (before backup) is readable",
+      "response_body": {
+        "id": "87621dd4-0c48-48a0-b3c5-e3b0c770f8a5",
+        "title": "PW7–8 record 3 (before backup)",
+        "department": "DevOps",
+        "author": "cloudtech_devops",
+        "created_at": "2026-12-06T10:08:44.137558Z",
+        "tenant_id": "cloudtech",
+        "body": "Synthetic recovery lab content for record 3. Phase: before backup.",
+        "author_id": 4
+      }
+    },
+    {
+      "phase": "recovered",
+      "check": "Recovered article exactly matches pre-backup API response",
+      "expected": {
+        "id": "87621dd4-0c48-48a0-b3c5-e3b0c770f8a5",
+        "title": "PW7–8 record 3 (before backup)",
+        "department": "DevOps",
+        "author": "cloudtech_devops",
+        "created_at": "2026-12-06T10:08:44.137558Z",
+        "tenant_id": "cloudtech",
+        "body": "Synthetic recovery lab content for record 3. Phase: before backup.",
+        "author_id": 4
+      },
+      "actual": {
+        "id": "87621dd4-0c48-48a0-b3c5-e3b0c770f8a5",
+        "title": "PW7–8 record 3 (before backup)",
+        "department": "DevOps",
+        "author": "cloudtech_devops",
+        "created_at": "2026-12-06T10:08:44.137558Z",
+        "tenant_id": "cloudtech",
+        "body": "Synthetic recovery lab content for record 3. Phase: before backup.",
+        "author_id": 4
+      }
+    },
+    {
+      "phase": "recovered",
+      "time_utc": "2026-12-06T10:08:51.290187+00:00",
+      "method": "GET",
+      "url": "http://127.0.0.1:18089/api/articles/bd437411-0c74-4efa-a84f-ed04b12afd0e",
+      "request_body": null,
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected_result": "Article PW7–8 record 4 (before backup) is readable",
+      "response_body": {
+        "id": "bd437411-0c74-4efa-a84f-ed04b12afd0e",
+        "title": "PW7–8 record 4 (before backup)",
+        "department": "DevOps",
+        "author": "cloudtech_devops",
+        "created_at": "2026-12-06T10:08:44.144885Z",
+        "tenant_id": "cloudtech",
+        "body": "Synthetic recovery lab content for record 4. Phase: before backup.",
+        "author_id": 4
+      }
+    },
+    {
+      "phase": "recovered",
+      "check": "Recovered article exactly matches pre-backup API response",
+      "expected": {
+        "id": "bd437411-0c74-4efa-a84f-ed04b12afd0e",
+        "title": "PW7–8 record 4 (before backup)",
+        "department": "DevOps",
+        "author": "cloudtech_devops",
+        "created_at": "2026-12-06T10:08:44.144885Z",
+        "tenant_id": "cloudtech",
+        "body": "Synthetic recovery lab content for record 4. Phase: before backup.",
+        "author_id": 4
+      },
+      "actual": {
+        "id": "bd437411-0c74-4efa-a84f-ed04b12afd0e",
+        "title": "PW7–8 record 4 (before backup)",
+        "department": "DevOps",
+        "author": "cloudtech_devops",
+        "created_at": "2026-12-06T10:08:44.144885Z",
+        "tenant_id": "cloudtech",
+        "body": "Synthetic recovery lab content for record 4. Phase: before backup.",
+        "author_id": 4
+      }
+    },
+    {
+      "phase": "recovered",
+      "time_utc": "2026-12-06T10:08:51.295168+00:00",
+      "method": "GET",
+      "url": "http://127.0.0.1:18089/api/articles/c7080ed8-a243-44ae-8541-9204b580c8b3",
+      "request_body": null,
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected_result": "Article PW7–8 record 5 (before backup) is readable",
+      "response_body": {
+        "id": "c7080ed8-a243-44ae-8541-9204b580c8b3",
+        "title": "PW7–8 record 5 (before backup)",
+        "department": "DevOps",
+        "author": "cloudtech_devops",
+        "created_at": "2026-12-06T10:08:44.153189Z",
+        "tenant_id": "cloudtech",
+        "body": "Synthetic recovery lab content for record 5. Phase: before backup.",
+        "author_id": 4
+      }
+    },
+    {
+      "phase": "recovered",
+      "check": "Recovered article exactly matches pre-backup API response",
+      "expected": {
+        "id": "c7080ed8-a243-44ae-8541-9204b580c8b3",
+        "title": "PW7–8 record 5 (before backup)",
+        "department": "DevOps",
+        "author": "cloudtech_devops",
+        "created_at": "2026-12-06T10:08:44.153189Z",
+        "tenant_id": "cloudtech",
+        "body": "Synthetic recovery lab content for record 5. Phase: before backup.",
+        "author_id": 4
+      },
+      "actual": {
+        "id": "c7080ed8-a243-44ae-8541-9204b580c8b3",
+        "title": "PW7–8 record 5 (before backup)",
+        "department": "DevOps",
+        "author": "cloudtech_devops",
+        "created_at": "2026-12-06T10:08:44.153189Z",
+        "tenant_id": "cloudtech",
+        "body": "Synthetic recovery lab content for record 5. Phase: before backup.",
+        "author_id": 4
+      }
+    },
+    {
+      "phase": "recovered",
+      "time_utc": "2026-12-06T10:08:51.320593+00:00",
+      "method": "GET",
+      "url": "http://127.0.0.1:18089/api/articles/2ef1d52c-f631-4be2-a3fc-a15d76f981a5",
+      "request_body": null,
+      "expected_status": 404,
+      "actual_status": 404,
+      "expected_result": "Article PW7–8 record 6 (after backup) is absent",
+      "response_body": {
+        "error": "NOT_FOUND",
+        "message": "Article not found."
+      }
+    },
+    {
+      "phase": "recovered",
+      "time_utc": "2026-12-06T10:08:51.324574+00:00",
+      "method": "GET",
+      "url": "http://127.0.0.1:18089/api/articles/d352e72e-2419-4446-9edb-f3e9ab62864b",
+      "request_body": null,
+      "expected_status": 404,
+      "actual_status": 404,
+      "expected_result": "Article PW7–8 record 7 (after backup) is absent",
+      "response_body": {
+        "error": "NOT_FOUND",
+        "message": "Article not found."
+      }
+    },
+    {
+      "phase": "recovered",
+      "time_utc": "2026-12-06T10:08:51.333028+00:00",
+      "method": "POST",
+      "url": "http://127.0.0.1:18089/api/articles",
+      "request_body": {
+        "title": "PW7–8 record 8 (after recovery)",
+        "body": "Synthetic recovery lab content for record 8. Phase: after recovery."
+      },
+      "expected_status": 201,
+      "actual_status": 201,
+      "expected_result": "Store a distinct CloudTech article",
+      "response_body": {
+        "id": "784fe936-0efc-4951-bfc2-6687a5bb92a1",
+        "title": "PW7–8 record 8 (after recovery)",
+        "department": "DevOps",
+        "author": "cloudtech_devops",
+        "created_at": "2026-12-06T10:08:51.328574Z",
+        "tenant_id": "cloudtech",
+        "body": "Synthetic recovery lab content for record 8. Phase: after recovery.",
+        "author_id": 4
+      }
+    },
+    {
+      "phase": "recovered",
+      "time_utc": "2026-12-06T10:08:51.338028+00:00",
+      "method": "GET",
+      "url": "http://127.0.0.1:18089/api/articles/784fe936-0efc-4951-bfc2-6687a5bb92a1",
+      "request_body": null,
+      "expected_status": 200,
+      "actual_status": 200,
+      "expected_result": "Article PW7–8 record 8 (after recovery) is readable",
+      "response_body": {
+        "id": "784fe936-0efc-4951-bfc2-6687a5bb92a1",
+        "title": "PW7–8 record 8 (after recovery)",
+        "department": "DevOps",
+        "author": "cloudtech_devops",
+        "created_at": "2026-12-06T10:08:51.328574Z",
+        "tenant_id": "cloudtech",
+        "body": "Synthetic recovery lab content for record 8. Phase: after recovery.",
+        "author_id": 4
+      }
+    },
+    {
+      "phase": "recovered",
+      "check": "Restored service reads its newly created article",
+      "expected": {
+        "id": "784fe936-0efc-4951-bfc2-6687a5bb92a1",
+        "title": "PW7–8 record 8 (after recovery)",
+        "department": "DevOps",
+        "author": "cloudtech_devops",
+        "created_at": "2026-12-06T10:08:51.328574Z",
+        "tenant_id": "cloudtech",
+        "body": "Synthetic recovery lab content for record 8. Phase: after recovery.",
+        "author_id": 4
+      },
+      "actual": {
+        "id": "784fe936-0efc-4951-bfc2-6687a5bb92a1",
+        "title": "PW7–8 record 8 (after recovery)",
+        "department": "DevOps",
+        "author": "cloudtech_devops",
+        "created_at": "2026-12-06T10:08:51.328574Z",
+        "tenant_id": "cloudtech",
+        "body": "Synthetic recovery lab content for record 8. Phase: after recovery.",
+        "author_id": 4
+      }
+    }
+  ],
+  "before_backup": [
+    {
+      "id": "b8715ffe-0c0d-4d20-8a30-0b791c31ae30",
+      "title": "PW7–8 record 1 (before backup)",
+      "department": "DevOps",
+      "author": "cloudtech_devops",
+      "created_at": "2026-12-06T10:08:44.121728Z",
+      "tenant_id": "cloudtech",
+      "body": "Synthetic recovery lab content for record 1. Phase: before backup.",
+      "author_id": 4
+    },
+    {
+      "id": "771171fe-991e-4d57-bd42-ccf766246cb3",
+      "title": "PW7–8 record 2 (before backup)",
+      "department": "DevOps",
+      "author": "cloudtech_devops",
+      "created_at": "2026-12-06T10:08:44.129398Z",
+      "tenant_id": "cloudtech",
+      "body": "Synthetic recovery lab content for record 2. Phase: before backup.",
+      "author_id": 4
+    },
+    {
+      "id": "87621dd4-0c48-48a0-b3c5-e3b0c770f8a5",
+      "title": "PW7–8 record 3 (before backup)",
+      "department": "DevOps",
+      "author": "cloudtech_devops",
+      "created_at": "2026-12-06T10:08:44.137558Z",
+      "tenant_id": "cloudtech",
+      "body": "Synthetic recovery lab content for record 3. Phase: before backup.",
+      "author_id": 4
+    },
+    {
+      "id": "bd437411-0c74-4efa-a84f-ed04b12afd0e",
+      "title": "PW7–8 record 4 (before backup)",
+      "department": "DevOps",
+      "author": "cloudtech_devops",
+      "created_at": "2026-12-06T10:08:44.144885Z",
+      "tenant_id": "cloudtech",
+      "body": "Synthetic recovery lab content for record 4. Phase: before backup.",
+      "author_id": 4
+    },
+    {
+      "id": "c7080ed8-a243-44ae-8541-9204b580c8b3",
+      "title": "PW7–8 record 5 (before backup)",
+      "department": "DevOps",
+      "author": "cloudtech_devops",
+      "created_at": "2026-12-06T10:08:44.153189Z",
+      "tenant_id": "cloudtech",
+      "body": "Synthetic recovery lab content for record 5. Phase: before backup.",
+      "author_id": 4
+    }
+  ],
+  "snapshot_utc": "2026-12-06T10:08:44.248680+00:00",
+  "snapshot_checksums": {
+    "master.db": "88dd51a462c220792fe7e0dc4a91990c09eb9e8e2a626d462157125046adddfa",
+    "cybersec.db": "fdae4d0608cbbdbb29e0879639b48a1df70c61c7605df4fd5ed212edb9010465",
+    "cloudtech.db": "abf925c36da8b0b19fe6808951394238d7886d66fbd869583dc1ea9673598f51"
+  },
+  "after_backup": [
+    {
+      "id": "2ef1d52c-f631-4be2-a3fc-a15d76f981a5",
+      "title": "PW7–8 record 6 (after backup)",
+      "department": "DevOps",
+      "author": "cloudtech_devops",
+      "created_at": "2026-12-06T10:08:46.151698Z",
+      "tenant_id": "cloudtech",
+      "body": "Synthetic recovery lab content for record 6. Phase: after backup.",
+      "author_id": 4
+    },
+    {
+      "id": "d352e72e-2419-4446-9edb-f3e9ab62864b",
+      "title": "PW7–8 record 7 (after backup)",
+      "department": "DevOps",
+      "author": "cloudtech_devops",
+      "created_at": "2026-12-06T10:08:46.162610Z",
+      "tenant_id": "cloudtech",
+      "body": "Synthetic recovery lab content for record 7. Phase: after backup.",
+      "author_id": 4
+    }
+  ],
+  "failure_started_utc": "2026-12-06T10:08:46.185804+00:00",
+  "verification_completed_utc": "2026-12-06T10:08:51.340033+00:00",
+  "post_recovery_new_record": {
+    "id": "784fe936-0efc-4951-bfc2-6687a5bb92a1",
+    "title": "PW7–8 record 8 (after recovery)",
+    "department": "DevOps",
+    "author": "cloudtech_devops",
+    "created_at": "2026-12-06T10:08:51.328574Z",
+    "tenant_id": "cloudtech",
+    "body": "Synthetic recovery lab content for record 8. Phase: after recovery.",
+    "author_id": 4
+  },
+  "recovery_time_seconds": 5.155,
+  "potential_loss_window_seconds": 1.937,
+  "lost_records": 2,
+  "rto_met": true,
+  "rpo_met": true
+}
