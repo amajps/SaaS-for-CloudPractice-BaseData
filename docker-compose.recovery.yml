@@ -1,0 +1,7 @@
+# Used with docker-compose.yml to isolate the recovery experiment from normal data.
+services:
+  backend:
+    image: basedata-recovery:local
+volumes:
+  database:
+    name: "${BASEDATA_RECOVERY_VOLUME:?Set the experiment volume name}"
